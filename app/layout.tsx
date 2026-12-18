@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Quicksand } from "next/font/google";
 import localFont from "next/font/local";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toast";
 import "./globals.css";
 
-const quicksand = Quicksand({
+// Quicksand (SIL OFL 1.1), self-hosted for the same reasons. See app/fonts/README.md.
+const quicksand = localFont({
   variable: "--font-quicksand",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  src: [{ path: "./fonts/quicksand-latin-variable.woff2", weight: "400 700", style: "normal" }],
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 // General Sans (Fontshare, free for commercial use under the ITF Free Font
