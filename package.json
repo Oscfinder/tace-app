@@ -10,7 +10,10 @@
     "test": "npm run test:unit && npm run test:db && npm run test:rls",
     "test:unit": "node --test \"lib/**/*.test.ts\"",
     "test:db": "node supabase/tests/db_tests.mjs",
-    "test:rls": "node supabase/tests/rls_audit.mjs"
+    "test:rls": "node supabase/tests/rls_audit.mjs",
+    "e2e:build": "cross-env NEXT_PUBLIC_SUPABASE_URL=http://localhost:54399 next build",
+    "e2e": "playwright test --project=checks",
+    "e2e:journeys": "playwright test --project=journeys"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -34,11 +37,14 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
     "@electric-sql/pglite": "^0.5.10",
+    "@playwright/test": "^1.64.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "cross-env": "^10.1.0",
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "eslint-config-prettier": "^10.1.8",

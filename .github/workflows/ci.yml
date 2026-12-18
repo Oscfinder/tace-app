@@ -1,0 +1,121 @@
+name: CI
+
+# Runs on every push and every pull request. To make a failing run BLOCK merging,
+# turn on branch protection for `main` in GitHub (Settings, Branches) and require
+# the "Checks" and "Journeys" jobs. See docs/PHASE_5D_REPORT.md.
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Fake values: these jobs never talk to a real Supabase project. The pages are
+      # rendered against scripts/render-test/mock.mjs (a fake Supabase).
+      NEXT_PUBLIC_SUPABASE_URL: http://localhost:54399
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-dummy-anon-key
+      SUPABASE_SERVICE_ROLE_KEY: ci-dummy-service-key
+      NEXT_PUBLIC_SITE_URL: http://localhost:3123
+      IP_HASH_SALT: ci-only-salt
+      E2E_CHANNEL: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npm run lint
+      - name: Unit, database and row-level-security tests
+        run: npm test
+
+      - name: Build (production, against the fake Supabase)
+        run: npm run e2e:build
+
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+      - name: Accessibility, mobile, keyboard and applicant journeys
+        run: npm run e2e
+
+      - name: Keep the Playwright report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+  journeys:
+    name: Journeys
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+
+      # A throwaway Supabase on the runner: a clean database every run, never the live one.
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start a local Supabase and apply every migration
+        run: |
+          supabase init --force
+          supabase start -x studio,imgproxy,edge-runtime,logflare,vector,supavisor,mailpit
+          supabase status -o env > supabase.env
+
+      - name: Export the keys for the app and the tests
+        run: |
+          set -a; . ./supabase.env; set +a
+          {
+            echo "NEXT_PUBLIC_SUPABASE_URL=$API_URL"
+            echo "NEXT_PUBLIC_SUPABASE_ANON_KEY=$ANON_KEY"
+            echo "SUPABASE_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "E2E_SUPABASE_URL=$API_URL"
+            echo "E2E_SERVICE_ROLE_KEY=$SERVICE_ROLE_KEY"
+            echo "NEXT_PUBLIC_SITE_URL=http://localhost:3123"
+            echo "IP_HASH_SALT=ci-only-salt"
+            echo "E2E_CHANNEL="
+          } >> "$GITHUB_ENV"
+          echo "::add-mask::$ANON_KEY"
+          echo "::add-mask::$SERVICE_ROLE_KEY"
+
+      - name: Build and start the app against the local Supabase
+        run: |
+          npx next build
+          npx next start -p 3123 > app.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:3123/login && break; sleep 1; done
+          curl -sf -o /dev/null http://localhost:3123/login
+
+      - run: npx playwright install --with-deps chromium
+      - name: Role journeys
+        env:
+          E2E_NO_SERVER: "1"
+        run: npm run e2e:journeys
+
+      - name: Keep the logs when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journeys-results
+          path: |
+            test-results/
+            app.log
+          retention-days: 7

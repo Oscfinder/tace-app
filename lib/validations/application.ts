@@ -95,7 +95,11 @@ export const applicationBase = z.object({
   school_name: optionalText(150),
   class_level: optionalText(60),
   school_address: optionalText(300),
-  academic_performance: z.enum(values(ACADEMIC_PERFORMANCE)).optional(),
+  // Optional: an unanswered select arrives as "", which must count as "not answered".
+  academic_performance: z.preprocess(
+    (v) => (v === "" ? undefined : v),
+    z.enum(values(ACADEMIC_PERFORMANCE)).optional(),
+  ),
   learning_difficulties: optionalText(500),
 
   // 6 — household

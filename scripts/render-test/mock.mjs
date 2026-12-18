@@ -145,6 +145,12 @@ function decode(token) {
 const log = [];
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
+  // The browser talks to this server directly (storage uploads), so allow cross-origin calls.
+  res.setHeader("access-control-allow-origin", req.headers.origin || "*");
+  res.setHeader("access-control-allow-headers", "authorization, apikey, content-type, x-client-info, x-upsert, cache-control, accept-profile, content-profile, prefer, range, x-forwarded-for");
+  res.setHeader("access-control-allow-methods", "GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS");
+  res.setHeader("access-control-expose-headers", "content-range");
+  if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
   const auth = (req.headers.authorization || "").replace("Bearer ", "");
   const scn = SCENARIOS[decode(auth).scn];
   const json = (status, body, headers = {}) => {
@@ -162,6 +168,8 @@ const server = http.createServer((req, res) => {
   if (url.pathname.startsWith("/rest/v1/")) {
     const name = url.pathname.replace("/rest/v1/", "");
     log.push(`${req.method} ${name}`);
+    // Database functions: the rate limiter must say "allowed".
+    if (name.startsWith("rpc/")) return json(200, true);
     let rows = scn?.tables[name] ?? [];
     for (const [col, val] of url.searchParams) {
       const eq = /^eq\.(.*)$/.exec(val);
@@ -183,7 +191,10 @@ const server = http.createServer((req, res) => {
     }
     return json(200, rows, { "content-range": `0-${Math.max(rows.length - 1, 0)}/${rows.length}` });
   }
-  if (url.pathname.startsWith("/storage/v1/object/list/")) return json(200, []);
+  // Uploads succeed, and a listing shows a photo for any folder, which is what the
+  // application form needs to complete. (Real storage rules are covered by test:rls.)
+  if (url.pathname.startsWith("/storage/v1/object/list/")) return json(200, [{ name: "photo.jpg", created_at: iso() }, { name: "photo.png", created_at: iso() }]);
+  if (req.method === "POST" && url.pathname.startsWith("/storage/v1/object/") && !url.pathname.includes("/sign/")) return json(200, { Key: url.pathname.replace("/storage/v1/object/", "") });
   if (url.pathname.startsWith("/storage/")) return json(200, { signedURL: "/object/sign/x?token=t", signedUrl: "http://localhost/x", data: [] });
   json(404, { message: "mock: unknown " + url.pathname });
 });
