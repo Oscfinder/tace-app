@@ -78,7 +78,7 @@ export default async function AdminTranscriptPage({
                     </time>
                     {m.read_at ? <span>Read</span> : <span>Unread</span>}
                     {m.is_flagged ? (
-                      <span className="rounded-full bg-[#ffecef] px-2 py-0.5 font-bold text-[#f45b69]">
+                      <span className="rounded-full bg-[#ffecef] px-2 py-0.5 font-bold text-[#b72b39]">
                         Flagged
                       </span>
                     ) : null}
@@ -100,7 +100,7 @@ export default async function AdminTranscriptPage({
             })}
           </div>
         ) : (
-          <p className="mt-3 text-sm text-tace-gray/70">No messages in this conversation yet.</p>
+          <p className="mt-3 text-sm text-tace-gray">No messages in this conversation yet.</p>
         )}
       </section>
     </div>

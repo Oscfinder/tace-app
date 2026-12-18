@@ -87,7 +87,7 @@ export function DocumentUploader({
                 <div className="truncate text-sm text-tace-navy">
                   {doc.name}
                 </div>
-                <div className="text-xs text-tace-gray/70">
+                <div className="text-xs text-tace-gray">
                   {BUCKET_LABELS[doc.bucket]}
                 </div>
               </div>
@@ -105,7 +105,7 @@ export function DocumentUploader({
           ))}
         </div>
       ) : (
-        <p className="mt-4 text-sm text-tace-gray/70">
+        <p className="mt-4 text-sm text-tace-gray">
           No documents uploaded yet.
         </p>
       )}
@@ -117,7 +117,7 @@ export function DocumentUploader({
             v && setBucket(v as "documents" | "certificates")
           }
         >
-          <SelectTrigger className="w-40">
+          <SelectTrigger aria-label="Folder" className="w-40">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -142,7 +142,7 @@ export function DocumentUploader({
         />
       </div>
       {error ? <p className="mt-2 text-sm text-tace-red">{error}</p> : null}
-      <p className="mt-2 text-xs text-tace-gray/70">
+      <p className="mt-2 text-xs text-tace-gray">
         JPG, PNG, or PDF only — 5MB max.
       </p>
     </div>

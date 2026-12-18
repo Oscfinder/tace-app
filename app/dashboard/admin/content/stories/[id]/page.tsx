@@ -23,7 +23,7 @@ export default async function StoryDetailPage({
           <h1 className="font-heading text-2xl font-bold text-tace-navy">
             {story.title}
           </h1>
-          <p className="mt-1 text-xs text-tace-gray/70">
+          <p className="mt-1 text-xs text-tace-gray">
             {story.is_published ? "Published" : "Draft"}
             {story.published_at
               ? ` · ${new Date(story.published_at).toLocaleDateString("en-GB")}`

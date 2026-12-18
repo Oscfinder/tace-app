@@ -46,16 +46,16 @@ export default function NewProjectPage() {
       <div className="max-w-xl rounded-[14px] border border-[#ECEFF3] bg-white p-6">
         <div className="flex flex-col gap-3.5">
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+            <label htmlFor="project-title" className="mb-1.5 block text-xs font-semibold text-tace-gray">
               Title
             </label>
-            <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+            <Input id="project-title" value={title} onChange={(e) => setTitle(e.target.value)} />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+            <label htmlFor="project-description" className="mb-1.5 block text-xs font-semibold text-tace-gray">
               Description
             </label>
-            <textarea
+            <textarea id="project-description"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={4}
@@ -63,10 +63,10 @@ export default function NewProjectPage() {
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+            <label htmlFor="project-target" className="mb-1.5 block text-xs font-semibold text-tace-gray">
               Target Amount (₦, optional)
             </label>
-            <Input
+            <Input id="project-target"
               type="number"
               min="0"
               value={targetAmount}
@@ -75,20 +75,20 @@ export default function NewProjectPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+              <label htmlFor="project-start" className="mb-1.5 block text-xs font-semibold text-tace-gray">
                 Start Date
               </label>
-              <Input
+              <Input id="project-start"
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
               />
             </div>
             <div>
-              <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+              <label htmlFor="project-end" className="mb-1.5 block text-xs font-semibold text-tace-gray">
                 End Date
               </label>
-              <Input
+              <Input id="project-end"
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}

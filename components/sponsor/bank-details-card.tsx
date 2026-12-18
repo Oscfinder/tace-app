@@ -39,7 +39,7 @@ export function BankDetailsCard({ details }: { details: BankDetails }) {
           <p className="text-[11px] font-bold tracking-[1.3px] text-[#bdeaff] uppercase">
             Give again
           </p>
-          <h3 className="m-head text-lg font-extrabold">Bank transfer details</h3>
+          <h2 className="m-head text-lg font-extrabold">Bank transfer details</h2>
         </div>
       </div>
 

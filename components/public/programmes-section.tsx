@@ -22,7 +22,7 @@ const PROGRAMMES = [
     icon: Wrench,
     title: "Vocational Training",
     description: "Practical skills development in trades and crafts.",
-    color: "bg-tace-yellow/10 text-tace-yellow",
+    color: "bg-tace-yellow/10 text-[#705400]",
   },
   {
     icon: Handshake,

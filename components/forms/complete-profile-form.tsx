@@ -116,7 +116,7 @@ export function CompleteProfileForm({
                   field.onChange(next);
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="I want to join as" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -162,7 +162,7 @@ export function CompleteProfileForm({
                 name={"committee_preference" as never}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger aria-label="Committee Preference" className="w-full">
                       <SelectValue placeholder="Select a committee" />
                     </SelectTrigger>
                     <SelectContent>
@@ -201,7 +201,7 @@ export function CompleteProfileForm({
                 name={"mentor_track" as never}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger aria-label="Mentorship Track" className="w-full">
                       <SelectValue placeholder="Select a track" />
                     </SelectTrigger>
                     <SelectContent>
@@ -232,7 +232,7 @@ export function CompleteProfileForm({
                 name={"availability" as never}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger aria-label="Availability" className="w-full">
                       <SelectValue placeholder="Select availability" />
                     </SelectTrigger>
                     <SelectContent>
@@ -253,7 +253,7 @@ export function CompleteProfileForm({
                 name={"preferred_age_group" as never}
                 render={({ field }) => (
                   <Select value={field.value} onValueChange={field.onChange}>
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger aria-label="Preferred Age Group" className="w-full">
                       <SelectValue placeholder="Select age group" />
                     </SelectTrigger>
                     <SelectContent>

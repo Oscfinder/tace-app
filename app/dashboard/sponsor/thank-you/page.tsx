@@ -24,7 +24,7 @@ export default async function SponsorThankYouPage() {
             <li key={m.id}>
               <Card className="bg-gradient-to-br from-[#fff9e8] to-white">
                 <div className="mb-2 flex items-center gap-2">
-                  <span className="flex size-9 items-center justify-center rounded-full bg-[#fff4dc] text-[#d99412]">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-[#fff4dc] text-[#7a5300]">
                     <MessageSquareHeart className="size-[18px]" />
                   </span>
                   <div>

@@ -45,8 +45,8 @@ export function RsvpButtons({
         onClick={() => choose("attending")}
         className={`h-11 flex-1 sm:flex-none sm:px-5 ${
           status === "attending"
-            ? "border-transparent bg-gradient-to-r from-[#08b99c] to-[#20c4a8] text-white hover:opacity-95 hover:text-white"
-            : "border-[#bfeede] bg-[#e4fbf4] text-[#0a8f78] hover:bg-[#d4f6ec]"
+            ? "border-transparent bg-gradient-to-r from-[#087060] to-[#20c4a8] text-white hover:opacity-95 hover:text-white"
+            : "border-[#bfeede] bg-[#e4fbf4] text-[#087060] hover:bg-[#d4f6ec]"
         }`}
       >
         <Check className="size-4" />
@@ -61,7 +61,7 @@ export function RsvpButtons({
         className={`h-11 flex-1 sm:flex-none sm:px-5 ${
           status === "declined"
             ? "border-transparent bg-gradient-to-r from-[#ec4f7b] to-[#f06a8f] text-white hover:opacity-95 hover:text-white"
-            : "border-[#ffd3df] bg-[#ffecf2] text-[#d63e69] hover:bg-[#ffdfe9]"
+            : "border-[#ffd3df] bg-[#ffecf2] text-[#b72b39] hover:bg-[#ffdfe9]"
         }`}
       >
         <X className="size-4" />

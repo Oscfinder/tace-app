@@ -109,7 +109,7 @@ export function ResultView({ data }: { data: ResultData }) {
           <h3 className="m-head text-lg font-extrabold text-m-ink">
             Your TACE programme
           </h3>
-          <p className="text-[17px] font-semibold text-[#0a8f78]">
+          <p className="text-[17px] font-semibold text-[#087060]">
             {top.programme}
           </p>
           <p className="text-[15px] text-m-muted">
@@ -121,7 +121,7 @@ export function ResultView({ data }: { data: ResultData }) {
           <h3 className="m-head text-lg font-extrabold text-m-ink">
             Suggested mentor track
           </h3>
-          <p className="text-[17px] font-semibold text-[#7759e8]">
+          <p className="text-[17px] font-semibold text-[#5b3fd0]">
             {data.mentorTrack ? TRACK_LABEL[data.mentorTrack] : TRACK_LABEL[top.mentorTrack]}
           </p>
           <Link

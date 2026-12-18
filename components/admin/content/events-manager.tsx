@@ -101,7 +101,7 @@ export function EventsManager({
             </span>
           ) : null}
           {e.committee ? (
-            <span className="rounded-full bg-[#f4f1ff] px-2 py-0.5 text-[11px] font-bold text-[#7759e8]">
+            <span className="rounded-full bg-[#f4f1ff] px-2 py-0.5 text-[11px] font-bold text-[#5b3fd0]">
               {e.committee}
             </span>
           ) : null}
@@ -124,7 +124,7 @@ export function EventsManager({
             : "No date"}
         </p>
         {e.location ? (
-          <p className="mt-0.5 flex items-center gap-1 text-xs text-tace-gray/80">
+          <p className="mt-0.5 flex items-center gap-1 text-xs text-tace-gray">
             <MapPin className="size-3" />
             {e.location}
           </p>
@@ -163,7 +163,7 @@ export function EventsManager({
         {upcoming.length > 0 ? (
           <div className="mt-2">{upcoming.map(row)}</div>
         ) : (
-          <p className="mt-3 text-sm text-tace-gray/70">No upcoming events. Create one to get started.</p>
+          <p className="mt-3 text-sm text-tace-gray">No upcoming events. Create one to get started.</p>
         )}
       </section>
 
@@ -171,13 +171,13 @@ export function EventsManager({
         <h2 className="font-heading text-base font-semibold text-tace-navy">
           Past ({past.length})
         </h2>
-        <p className="mt-0.5 text-xs text-tace-gray/70">
+        <p className="mt-0.5 text-xs text-tace-gray">
           Add or edit the minutes of past meetings here. Members read them on their dashboard.
         </p>
         {past.length > 0 ? (
           <div className="mt-2">{past.map(row)}</div>
         ) : (
-          <p className="mt-3 text-sm text-tace-gray/70">Nothing in the past yet.</p>
+          <p className="mt-3 text-sm text-tace-gray">Nothing in the past yet.</p>
         )}
       </section>
 

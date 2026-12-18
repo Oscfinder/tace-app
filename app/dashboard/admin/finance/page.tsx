@@ -160,7 +160,7 @@ export default async function FinancePage({
       <section className={`${card} overflow-x-auto`}>
         {rows.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-10 text-center">
-            <Landmark className="size-8 text-tace-gray/50" />
+            <Landmark className="size-8 text-tace-gray" />
             <p className="font-semibold text-tace-navy">
               {filtered
                 ? "No donations match these filters"

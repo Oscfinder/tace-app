@@ -101,11 +101,11 @@ export default function LoginPage() {
             <FieldError>{errors.password?.message}</FieldError>
           </Field>
           <div className="flex items-center justify-between text-[13px] text-tace-gray">
-            <label className="flex items-center gap-2">
+            <label className="flex min-h-11 items-center gap-2">
               <input type="checkbox" className="size-4 accent-tace-blue" />
               Remember me
             </label>
-            <Link href="/forgot-password" className="font-bold text-tace-blue">
+            <Link href="/forgot-password" className="inline-flex min-h-11 items-center font-bold text-tace-blue">
               Forgot password?
             </Link>
           </div>

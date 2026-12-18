@@ -70,7 +70,7 @@ export default async function SponsorSupportPage() {
                             {label(it.type)}
                           </h3>
                           {it.amount !== null ? (
-                            <strong className="m-head text-[16px] text-[#0caf91]">
+                            <strong className="m-head text-[16px] text-[#087060]">
                               {naira.format(Number(it.amount))}
                             </strong>
                           ) : null}

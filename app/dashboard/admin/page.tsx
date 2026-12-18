@@ -36,7 +36,7 @@ const ACTIVITY_ICONS: Record<
   application: { icon: FileText, className: "bg-[#E8F6FD] text-tace-blue" },
   registration: { icon: UserPlus, className: "bg-[#F1EFFB] text-tace-gray" },
   donation: { icon: DollarSign, className: "bg-[#EAF8EF] text-tace-green" },
-  message: { icon: Megaphone, className: "bg-[#FEF6E2] text-tace-yellow" },
+  message: { icon: Megaphone, className: "bg-[#FEF6E2] text-[#705400]" },
 };
 
 function timeAgo(timestamp: string) {
@@ -130,7 +130,7 @@ export default async function AdminHomePage() {
             <h2 className="font-heading text-base font-semibold text-tace-navy">
               Impact Overview
             </h2>
-            <p className="mt-0.5 text-xs text-tace-gray/70">
+            <p className="mt-0.5 text-xs text-tace-gray">
               New beneficiaries added, last 6 months
             </p>
             <div className="mt-3">
@@ -161,7 +161,7 @@ export default async function AdminHomePage() {
                         <div className="text-[13.5px] font-medium text-tace-navy">
                           {event.label}
                         </div>
-                        <div className="text-xs text-tace-gray/70">
+                        <div className="text-xs text-tace-gray">
                           {timeAgo(event.timestamp)}
                         </div>
                       </div>
@@ -171,7 +171,7 @@ export default async function AdminHomePage() {
               </div>
             ) : (
               <div className="py-8 text-center">
-                <p className="text-[13.5px] text-tace-gray/70">
+                <p className="text-[13.5px] text-tace-gray">
                   No activity yet. New applications, registrations and donations
                   will show up here.
                 </p>
@@ -236,7 +236,7 @@ export default async function AdminHomePage() {
             </b>
             <Link
               href="/dashboard/admin/sponsors"
-              className="mt-2.5 inline-flex min-h-8 items-center rounded-[7px] bg-[#ffc52b] px-3 text-[11px] font-extrabold text-[#173557] hover:bg-[#ffd04f]"
+              className="mt-2.5 inline-flex min-h-8 pointer-coarse:min-h-11 items-center rounded-[7px] bg-[#ffc52b] px-3 text-[11px] font-extrabold text-[#173557] hover:bg-[#ffd04f]"
             >
               Become a Supporter →
             </Link>

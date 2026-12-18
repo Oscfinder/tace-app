@@ -1,5 +1,5 @@
 const STYLES: Record<string, string> = {
-  pending: "bg-tace-yellow/15 text-tace-yellow",
+  pending: "bg-tace-yellow/15 text-[#705400]",
   approved: "bg-tace-green/15 text-tace-green",
   rejected: "bg-tace-red/15 text-tace-red",
   flagged: "bg-[#FFE8D1] text-[#C2650A]",

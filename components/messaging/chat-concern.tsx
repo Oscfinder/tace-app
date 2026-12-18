@@ -74,7 +74,7 @@ export function ChatConcern({ matchId }: { matchId: string }) {
             />
           </label>
           {error ? (
-            <p role="alert" className="text-sm font-medium text-[#d63e69]">
+            <p role="alert" className="text-sm font-medium text-[#b72b39]">
               {error}
             </p>
           ) : null}
@@ -85,7 +85,7 @@ export function ChatConcern({ matchId }: { matchId: string }) {
             <Button
               disabled={busy || !text.trim()}
               onClick={submit}
-              className="bg-[#ec4f7b] text-white hover:bg-[#d63e69]"
+              className="bg-[#ec4f7b] text-white hover:bg-[#b72b39]"
             >
               {busy ? "Sending..." : "Send to TACE"}
             </Button>

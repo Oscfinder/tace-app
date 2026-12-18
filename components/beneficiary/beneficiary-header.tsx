@@ -47,7 +47,7 @@ export function BeneficiaryHeader({
   return (
     <header className="sticky top-0 z-30 border-b border-m-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 pt-3 sm:px-6">
-        <Link href="/dashboard/beneficiary" className="flex items-center gap-2.5">
+        <Link href="/dashboard/beneficiary" className="flex min-h-11 items-center gap-2.5">
           <Image
             src="/images/tace-icon.png"
             alt=""

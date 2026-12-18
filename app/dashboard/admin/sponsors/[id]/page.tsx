@@ -86,7 +86,7 @@ export default async function SponsorDetailPage({
                 {sponsor.linkedBeneficiaryName}
               </Link>
             ) : (
-              <p className="mt-2 text-sm text-tace-gray/70">None yet</p>
+              <p className="mt-2 text-sm text-tace-gray">None yet</p>
             )}
           </div>
 

@@ -52,7 +52,7 @@ export default async function CampaignsPage() {
                         </strong>{" "}
                         raised of {naira.format(c.target ?? 0)}
                       </p>
-                      <strong className="m-head text-lg text-[#0caf91]">
+                      <strong className="m-head text-lg text-[#087060]">
                         {percent}%
                       </strong>
                     </div>

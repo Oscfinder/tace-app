@@ -137,7 +137,7 @@ export default async function BeneficiaryHomePage() {
               </span>
               <span className="block text-sm text-m-muted">{l.hint}</span>
             </span>
-            <span className="text-xl text-[#008fda]" aria-hidden>
+            <span className="text-xl text-[#0a6c9c]" aria-hidden>
               →
             </span>
           </Link>

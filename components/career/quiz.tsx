@@ -161,7 +161,7 @@ export function Quiz() {
       ) : null}
 
       {error ? (
-        <p role="alert" className="mt-4 rounded-xl bg-[#ffecf2] px-4 py-3 text-base font-medium text-[#d63e69]">
+        <p role="alert" className="mt-4 rounded-xl bg-[#ffecf2] px-4 py-3 text-base font-medium text-[#b72b39]">
           {error}
         </p>
       ) : null}

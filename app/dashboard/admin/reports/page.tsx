@@ -11,9 +11,9 @@ const card =
 
 const STATUS_STYLE: Record<(typeof APPLICATION_STATUSES)[number], { label: string; color: string }> = {
   pending: { label: "Pending", color: "#efad13" },
-  flagged: { label: "Flagged", color: "#f45b69" },
-  approved: { label: "Approved", color: "#08aa7a" },
-  rejected: { label: "Rejected", color: "#7889a4" },
+  flagged: { label: "Flagged", color: "#b72b39" },
+  approved: { label: "Approved", color: "#067050" },
+  rejected: { label: "Rejected", color: "#4f627c" },
 };
 
 function Bar({ value, max, color }: { value: number; max: number; color: string }) {
@@ -126,7 +126,7 @@ export default async function ReportsPage() {
               {r.childrenByStage.map((s) => (
                 <li key={s.stage} className="grid grid-cols-[140px_1fr_28px] items-center gap-3 text-sm">
                   <span className="text-tace-gray">{s.label}</span>
-                  <Bar value={s.count} max={maxStage} color="#0795e8" />
+                  <Bar value={s.count} max={maxStage} color="#0a6c9c" />
                   <span className="text-right font-bold text-tace-navy">{s.count}</span>
                 </li>
               ))}
@@ -145,7 +145,7 @@ export default async function ReportsPage() {
               {r.donationsByMonth.map((m) => (
                 <li key={m.key} className="grid grid-cols-[56px_1fr_auto] items-center gap-3 text-sm">
                   <span className="text-tace-gray">{m.label}</span>
-                  <Bar value={m.total} max={maxGift} color="#08aa7a" />
+                  <Bar value={m.total} max={maxGift} color="#067050" />
                   <span className="text-right text-xs font-bold whitespace-nowrap text-tace-navy">
                     {naira.format(m.total)} <span className="font-normal text-tace-gray">({m.count})</span>
                   </span>
@@ -165,7 +165,7 @@ export default async function ReportsPage() {
         ) : (
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {[
-              ["Sponsored", r.sponsoredChildren, "#7759e8"],
+              ["Sponsored", r.sponsoredChildren, "#5b3fd0"],
               ["Waiting for a sponsor", r.unsponsoredChildren, "#efad13"],
             ].map(([label, n, color]) => (
               <div key={label as string} className="flex flex-col gap-1.5">

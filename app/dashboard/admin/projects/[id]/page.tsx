@@ -39,7 +39,7 @@ export default async function ProjectDetailPage({
               {project.title}
             </h1>
             <ProjectStatusBadge status={project.status} />
-            <span className="text-xs font-bold text-tace-gray/70">
+            <span className="text-xs font-bold text-tace-gray">
               {project.is_published ? "Published" : "Unpublished"}
             </span>
           </div>
@@ -48,7 +48,7 @@ export default async function ProjectDetailPage({
               {project.description}
             </p>
           ) : null}
-          <p className="mt-1 text-xs text-tace-gray/70">
+          <p className="mt-1 text-xs text-tace-gray">
             {project.start_date
               ? new Date(project.start_date).toLocaleDateString("en-GB")
               : "No start date"}
@@ -72,7 +72,7 @@ export default async function ProjectDetailPage({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="rounded-[14px] border border-[#ECEFF3] bg-white p-5">
-          <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray/70">
+          <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray">
             Target
           </div>
           <div className="mt-1 font-heading text-2xl font-bold text-tace-navy">
@@ -82,7 +82,7 @@ export default async function ProjectDetailPage({
           </div>
         </div>
         <div className="rounded-[14px] border border-[#ECEFF3] bg-white p-5">
-          <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray/70">
+          <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray">
             Raised
           </div>
           <div className="mt-1 font-heading text-2xl font-bold text-tace-green">
@@ -113,7 +113,7 @@ export default async function ProjectDetailPage({
                     <div className="text-sm font-medium text-tace-navy">
                       {d.donor_name}
                     </div>
-                    <div className="text-xs text-tace-gray/70">
+                    <div className="text-xs text-tace-gray">
                       {new Date(d.created_at).toLocaleDateString("en-GB")}
                     </div>
                   </div>
@@ -124,7 +124,7 @@ export default async function ProjectDetailPage({
               ))}
             </div>
           ) : (
-            <p className="mt-4 text-sm text-tace-gray/70">
+            <p className="mt-4 text-sm text-tace-gray">
               No donations logged against this project yet.
             </p>
           )}

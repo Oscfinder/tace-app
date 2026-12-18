@@ -66,7 +66,7 @@ export function ChildSearchCard({
             id="child-search-age"
             value={ageRange}
             onChange={(e) => setAgeRange(e.target.value)}
-            className="w-full rounded-lg border border-[#E5E7EB] px-3.5 py-2.5 text-sm font-semibold text-tace-navy outline-none focus:border-tace-blue"
+            className="min-h-11 w-full rounded-lg border border-[#E5E7EB] px-3.5 py-2.5 text-sm font-semibold text-tace-navy outline-none focus:border-tace-blue"
           >
             <option value="">Any Age</option>
             {Object.keys(AGE_RANGES).map((range) => (
@@ -87,7 +87,7 @@ export function ChildSearchCard({
             id="child-search-support"
             value={support}
             onChange={(e) => setSupport(e.target.value)}
-            className="w-full rounded-lg border border-[#E5E7EB] px-3.5 py-2.5 text-sm font-semibold text-tace-navy outline-none focus:border-tace-blue"
+            className="min-h-11 w-full rounded-lg border border-[#E5E7EB] px-3.5 py-2.5 text-sm font-semibold text-tace-navy outline-none focus:border-tace-blue"
           >
             <option value="">Any Support</option>
             {SUPPORT_OPTIONS.map((option) => (

@@ -50,7 +50,7 @@ export function AccountPanel({
             ? "Cleared by vetting. Activate the account so they can sign in."
             : "Clear this mentor through vetting before their account can be activated."}
       </p>
-      <p className="mt-2 text-xs text-tace-gray/80">
+      <p className="mt-2 text-xs text-tace-gray">
         Code of conduct:{" "}
         {codeAcceptedAt
           ? `accepted on ${new Date(codeAcceptedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`

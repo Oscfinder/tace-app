@@ -54,7 +54,7 @@ export function SponsorActivationPanel({
       <h3 className="font-heading text-sm font-semibold text-tace-navy">
         Activate Sponsor
       </h3>
-      <p className="mt-1 text-xs text-tace-gray/70">
+      <p className="mt-1 text-xs text-tace-gray">
         Link this sponsor to a child before activating.
       </p>
       <div className="mt-3 flex flex-col gap-2.5">
@@ -62,7 +62,7 @@ export function SponsorActivationPanel({
           value={beneficiaryId}
           onValueChange={(v) => setBeneficiaryId(v ?? "")}
         >
-          <SelectTrigger className="w-full">
+          <SelectTrigger aria-label="Child to link to this sponsor" className="w-full">
             <SelectValue placeholder="Select a child" />
           </SelectTrigger>
           <SelectContent>
@@ -74,7 +74,7 @@ export function SponsorActivationPanel({
           </SelectContent>
         </Select>
         {beneficiaries.length === 0 ? (
-          <p className="text-xs text-tace-gray/70">
+          <p className="text-xs text-tace-gray">
             No unsponsored children available right now.
           </p>
         ) : null}

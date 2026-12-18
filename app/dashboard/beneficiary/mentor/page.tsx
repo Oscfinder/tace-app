@@ -53,7 +53,7 @@ export default async function MentorPage() {
           <Card>
             <div className="flex items-center gap-4">
               <span
-                className="m-head flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#9277f6] to-[#7759e8] text-2xl font-extrabold text-white"
+                className="m-head flex size-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#5b3fd0] to-[#5b3fd0] text-2xl font-extrabold text-white"
                 aria-hidden
               >
                 {mentor.full_name.charAt(0).toUpperCase()}
@@ -78,7 +78,7 @@ export default async function MentorPage() {
                 label="Next check-in"
                 value={
                   <span className="inline-flex items-center gap-1.5">
-                    <CalendarClock className="size-4 text-[#9277f6]" />
+                    <CalendarClock className="size-4 text-[#5b3fd0]" />
                     {nextCheckIn
                       ? new Date(nextCheckIn).toLocaleString("en-NG", {
                           weekday: "long",

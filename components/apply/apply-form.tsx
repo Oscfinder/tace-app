@@ -106,6 +106,11 @@ export function ApplyForm() {
   const applicationId = useRef<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
+  // A field's error goes away the moment the person edits it. If it waited for the
+  // field to lose focus, the message would vanish as they tap "Next", the button
+  // would jump up under their finger, and that first tap would be lost.
+  const onEdit = (name: keyof ApplicationInput) => ({ onChange: () => clearErrors(name) });
+
   const err = (name: keyof ApplicationInput) =>
     (errors[name] as { message?: string } | undefined)?.message;
 
@@ -269,14 +274,14 @@ export function ApplyForm() {
         placeholder={opts.placeholder}
         error={err(name)}
         hint={opts.hint}
-        {...register(name as never)}
+        {...register(name as never, onEdit(name))}
       />
     </FormField>
   );
 
   const area = (name: keyof ApplicationInput, label: string, opts: { required?: boolean; hint?: string } = {}) => (
     <FormField id={name} label={label} required={opts.required} hint={opts.hint} error={err(name)}>
-      <TextArea id={name} error={err(name)} hint={opts.hint} {...register(name as never)} />
+      <TextArea id={name} error={err(name)} hint={opts.hint} {...register(name as never, onEdit(name))} />
     </FormField>
   );
 
@@ -287,7 +292,7 @@ export function ApplyForm() {
     opts: { required?: boolean; placeholder?: string } = {},
   ) => (
     <FormField id={name} label={label} required={opts.required} error={err(name)}>
-      <NativeSelect id={name} options={options} placeholder={opts.placeholder} error={err(name)} {...register(name as never)} />
+      <NativeSelect id={name} options={options} placeholder={opts.placeholder} error={err(name)} {...register(name as never, onEdit(name))} />
     </FormField>
   );
 
@@ -305,7 +310,7 @@ export function ApplyForm() {
       {opts.hint ? <p className="mt-1 text-xs text-tace-gray">{opts.hint}</p> : null}
       <div className="mt-2.5 grid gap-2 sm:grid-cols-2">
         {options.map((o) => (
-          <CheckRow key={o} label={o} value={o} {...register(name)} />
+          <CheckRow key={o} label={o} value={o} {...register(name, onEdit(name))} />
         ))}
       </div>
       {err(name) ? (
@@ -492,7 +497,7 @@ export function ApplyForm() {
           ] as const
         ).map(([name, label]) => (
           <div key={name}>
-            <CheckRow label={label} {...register(name)} />
+            <CheckRow label={label} {...register(name, onEdit(name))} />
             {err(name) ? <p role="alert" className="mt-1 text-sm font-medium text-tace-red">{err(name)}</p> : null}
           </div>
         ))}

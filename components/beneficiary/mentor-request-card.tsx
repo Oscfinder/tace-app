@@ -67,7 +67,7 @@ export function MentorRequestCard({
           <p className="text-[15px] text-m-muted">{request.profession}</p>
         ) : null}
         {request.track ? (
-          <p className="mt-1 text-sm font-semibold text-[#7759e8]">{TRACKS[request.track]}</p>
+          <p className="mt-1 text-sm font-semibold text-[#5b3fd0]">{TRACKS[request.track]}</p>
         ) : null}
         <p className="mt-2 text-sm text-m-muted">
           {request.mentorAccepted
@@ -89,7 +89,7 @@ export function MentorRequestCard({
       </div>
 
       {request.guardianAccepted ? (
-        <p className="mt-4 rounded-xl bg-[#e4fbf4] px-4 py-3 text-[15px] font-medium text-[#0a8f78]">
+        <p className="mt-4 rounded-xl bg-[#e4fbf4] px-4 py-3 text-[15px] font-medium text-[#087060]">
           You have accepted. We&apos;re waiting for the mentor to say yes too.
         </p>
       ) : (
@@ -149,7 +149,7 @@ export function MentorRequestCard({
       ) : null}
 
       {error ? (
-        <p role="alert" className="mt-3 text-base font-medium text-[#d63e69]">
+        <p role="alert" className="mt-3 text-base font-medium text-[#b72b39]">
           {error}
         </p>
       ) : null}

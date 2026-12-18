@@ -90,7 +90,7 @@ export function MentorProfileForm({
         </div>
       </div>
       {error ? (
-        <p role="alert" className="text-sm font-medium text-[#d63e69]">{error}</p>
+        <p role="alert" className="text-sm font-medium text-[#b72b39]">{error}</p>
       ) : null}
       <button
         type="submit"

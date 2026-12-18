@@ -87,7 +87,7 @@ export function VettingPanel({
         <h2 className="font-heading text-base font-semibold text-tace-navy">Vetting</h2>
         <VettingBadge status={status} />
       </div>
-      <p className="mt-1 text-xs text-tace-gray/70">
+      <p className="mt-1 text-xs text-tace-gray">
         A mentor works with a child, so every check below must be done before they can be cleared.
         Only clearing allows them to be matched.
       </p>
@@ -174,7 +174,7 @@ export function VettingPanel({
         </Button>
       </div>
       {!complete ? (
-        <p className="mt-2 flex items-center gap-1.5 text-xs text-tace-gray/70">
+        <p className="mt-2 flex items-center gap-1.5 text-xs text-tace-gray">
           <Check className="size-3.5" />
           Tick all four checks to enable &ldquo;Clear mentor&rdquo;.
         </p>

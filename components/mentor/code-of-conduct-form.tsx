@@ -55,7 +55,7 @@ export function CodeOfConductForm({ fullName }: { fullName: string }) {
       </div>
 
       {error ? (
-        <p id="coc-error" role="alert" className="text-sm font-medium text-[#d63e69]">
+        <p id="coc-error" role="alert" className="text-sm font-medium text-[#b72b39]">
           {error}
         </p>
       ) : null}

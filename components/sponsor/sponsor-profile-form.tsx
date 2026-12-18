@@ -71,7 +71,7 @@ export function SponsorProfileForm({
         <input id="email" value={email} disabled readOnly className={fieldClass} />
       </div>
       {error ? (
-        <p role="alert" className="text-sm font-medium text-[#d63e69]">
+        <p role="alert" className="text-sm font-medium text-[#b72b39]">
           {error}
         </p>
       ) : null}

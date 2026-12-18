@@ -103,7 +103,7 @@ export function AuthCard({
           {topLinkPrompt && topLinkLabel && topLinkHref ? (
             <div className="mb-10 flex justify-end gap-1.5 text-sm text-tace-gray">
               <span>{topLinkPrompt}</span>
-              <Link href={topLinkHref} className="font-bold text-tace-blue">
+              <Link href={topLinkHref} className="inline-flex min-h-11 items-center font-bold text-tace-blue">
                 {topLinkLabel}
               </Link>
             </div>

@@ -170,7 +170,7 @@ export function ApplicationActions({
                   if (v) setStage(v as (typeof STAGE_ORDER)[number]);
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="Starting Stage" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -191,7 +191,7 @@ export function ApplicationActions({
                 value={mentorId}
                 onValueChange={(v) => setMentorId(v ?? NONE_VALUE)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="Assign Mentor (optional)" className="w-full">
                   <SelectValue placeholder="No mentor" />
                 </SelectTrigger>
                 <SelectContent>
@@ -204,7 +204,7 @@ export function ApplicationActions({
                   ))}
                 </SelectContent>
               </Select>
-              <p className="mt-1 text-xs text-tace-gray/70">
+              <p className="mt-1 text-xs text-tace-gray">
                 Creates a pending match — the mentor still needs to accept
                 before this is active.
               </p>

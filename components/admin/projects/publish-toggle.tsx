@@ -62,7 +62,7 @@ export function PublishToggle({
 
   if (status === "archived") {
     return (
-      <p className="text-sm text-tace-gray/70">
+      <p className="text-sm text-tace-gray">
         Archived projects can&apos;t be published.
       </p>
     );

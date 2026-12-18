@@ -192,7 +192,7 @@ export function DonationLogger({
                     setMismatchAcknowledged(false);
                   }}
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Linked Sponsor (optional)" className="w-full">
                     <SelectValue placeholder="No sponsor (one-time donor)" />
                   </SelectTrigger>
                   <SelectContent>
@@ -219,7 +219,7 @@ export function DonationLogger({
                   setMismatchAcknowledged(false);
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="Beneficiary (optional)" className="w-full">
                   <SelectValue placeholder="Not earmarked" />
                 </SelectTrigger>
                 <SelectContent>
@@ -233,7 +233,7 @@ export function DonationLogger({
               </Select>
               {currentSponsor?.linkedBeneficiaryCount === 1 &&
               currentSponsor.linkedBeneficiaryName ? (
-                <p className="mt-1 text-xs text-tace-gray/70">
+                <p className="mt-1 text-xs text-tace-gray">
                   Linked to {currentSponsor.linkedBeneficiaryName}
                 </p>
               ) : null}
@@ -247,7 +247,7 @@ export function DonationLogger({
                 value={projectId}
                 onValueChange={(v) => setProjectId(v ?? NONE_VALUE)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="Project (optional)" className="w-full">
                   <SelectValue placeholder="No project" />
                 </SelectTrigger>
                 <SelectContent>

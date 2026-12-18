@@ -3,7 +3,7 @@
 import { forwardRef, type ComponentProps, type ReactNode } from "react";
 
 export const inputClass =
-  "block min-h-12 w-full rounded-xl border border-[#d5e1ee] bg-white px-3.5 py-3 text-base text-tace-navy outline-none transition placeholder:text-tace-gray/60 focus-visible:border-tace-blue focus-visible:ring-4 focus-visible:ring-tace-blue/15 aria-[invalid=true]:border-tace-red aria-[invalid=true]:ring-tace-red/10";
+  "block min-h-12 w-full rounded-xl border border-[#d5e1ee] bg-white px-3.5 py-3 text-base text-tace-navy outline-none transition placeholder:text-tace-gray focus-visible:border-tace-blue focus-visible:ring-4 focus-visible:ring-tace-blue/15 aria-[invalid=true]:border-tace-red aria-[invalid=true]:ring-tace-red/10";
 
 // Label + control + hint + error, wired together for screen readers:
 // the control gets aria-describedby/aria-invalid and the error is announced.

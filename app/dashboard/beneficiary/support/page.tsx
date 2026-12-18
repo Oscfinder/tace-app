@@ -46,7 +46,7 @@ export default async function SupportPage() {
                     {label(it.type)}
                   </h2>
                   {it.amount !== null ? (
-                    <strong className="m-head text-[17px] text-[#0caf91]">
+                    <strong className="m-head text-[17px] text-[#087060]">
                       {naira.format(Number(it.amount))}
                     </strong>
                   ) : null}

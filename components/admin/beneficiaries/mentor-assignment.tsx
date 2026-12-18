@@ -96,7 +96,7 @@ export function MentorAssignment({
           The previous match with {match.mentorName} has ended.
         </p>
       ) : null}
-      <p className="mt-1 text-xs text-tace-gray/70">
+      <p className="mt-1 text-xs text-tace-gray">
         Only mentors cleared by vetting, with an active account and fewer than {MAX_ACTIVE_MENTEES}{" "}
         mentees are listed. This sends a request; the mentor and the guardian must both accept.
       </p>
@@ -143,7 +143,7 @@ export function MentorAssignment({
           {submitting ? "Sending..." : "Send mentoring request"}
         </Button>
         {mentors.length === 0 ? (
-          <p className="text-xs text-tace-gray/70">
+          <p className="text-xs text-tace-gray">
             No mentors are available: they must be cleared by vetting, active, and under the cap.
           </p>
         ) : null}

@@ -98,7 +98,7 @@ export function StageManager({
                   if (v) setStage(v as Stage);
                 }}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="New Stage" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

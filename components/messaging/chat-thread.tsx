@@ -159,7 +159,7 @@ export function ChatThread({
     <div className="flex flex-col gap-3">
       <Link
         href={backHref}
-        className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-[#008fda] hover:underline"
+        className="inline-flex min-h-11 items-center gap-1.5 self-start text-sm font-semibold text-[#0a6c9c] hover:underline"
       >
         <ArrowLeft className="size-4" />
         {backLabel}

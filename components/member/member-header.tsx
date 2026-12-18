@@ -53,7 +53,7 @@ export function MemberHeader({
         <NotificationBell notifications={notifications} unread={unread} />
         <Link
           href="/dashboard/member/profile"
-          className="flex items-center gap-[9px] rounded-xl pl-1"
+          className="flex min-h-11 min-w-11 items-center gap-[9px] rounded-xl pl-1"
         >
           {avatarUrl ? (
             <Image
@@ -65,7 +65,7 @@ export function MemberHeader({
               className="size-9 rounded-xl object-cover"
             />
           ) : (
-            <span className="flex size-9 items-center justify-center rounded-xl bg-[#e1f5ff] font-bold text-[#087fc2]">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-[#e1f5ff] font-bold text-[#0a6c9c]">
               {initialsOf(fullName)}
             </span>
           )}

@@ -45,9 +45,9 @@ export function CheckInForm({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-start gap-3 rounded-2xl bg-[#f0ebff] p-4">
-        <CalendarClock className="mt-0.5 size-6 shrink-0 text-[#7759e8]" aria-hidden />
+        <CalendarClock className="mt-0.5 size-6 shrink-0 text-[#5b3fd0]" aria-hidden />
         <div>
-          <p className="text-xs font-bold tracking-wide text-[#7759e8] uppercase">
+          <p className="text-xs font-bold tracking-wide text-[#5b3fd0] uppercase">
             Next check-in
           </p>
           <p className="m-head text-lg font-extrabold text-m-ink">
@@ -75,7 +75,7 @@ export function CheckInForm({
         className={fieldClass}
       />
       {error ? (
-        <p role="alert" className="text-sm font-medium text-[#d63e69]">
+        <p role="alert" className="text-sm font-medium text-[#b72b39]">
           {error}
         </p>
       ) : null}

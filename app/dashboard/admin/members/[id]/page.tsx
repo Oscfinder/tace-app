@@ -40,32 +40,32 @@ export default async function MemberDetailPage({
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray/70">
+              <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray">
                 Occupation
               </div>
               <div className="mt-0.5 text-sm text-tace-navy">
                 {signup.occupation ?? (
-                  <span className="text-tace-gray/50">—</span>
+                  <span className="text-tace-gray">—</span>
                 )}
               </div>
             </div>
             <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray/70">
+              <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray">
                 Committee Preference
               </div>
               <div className="mt-0.5 text-sm text-tace-navy">
                 {signup.committee_preference ?? (
-                  <span className="text-tace-gray/50">—</span>
+                  <span className="text-tace-gray">—</span>
                 )}
               </div>
             </div>
             <div className="sm:col-span-2">
-              <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray/70">
+              <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray">
                 Why They Want to Join
               </div>
               <div className="mt-0.5 text-sm text-tace-navy">
                 {signup.reason_for_joining ?? (
-                  <span className="text-tace-gray/50">—</span>
+                  <span className="text-tace-gray">—</span>
                 )}
               </div>
             </div>

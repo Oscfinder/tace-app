@@ -30,7 +30,7 @@ export default async function MenteePage({
     <div className="flex flex-col gap-6">
       <Link
         href="/dashboard/mentor/mentees"
-        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#008fda] hover:underline"
+        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#0a6c9c] hover:underline"
       >
         <ArrowLeft className="size-4" />
         All mentees
@@ -49,7 +49,7 @@ export default async function MenteePage({
             />
           ) : (
             <span
-              className="m-head flex size-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9277f6] to-[#7759e8] text-4xl font-extrabold text-white"
+              className="m-head flex size-24 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5b3fd0] to-[#5b3fd0] text-4xl font-extrabold text-white"
               aria-hidden
             >
               {mentee.first_name.charAt(0).toUpperCase()}
@@ -80,13 +80,13 @@ export default async function MenteePage({
 
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl bg-[#e5f6ff] p-4">
-            <p className="text-[11px] font-bold tracking-wide text-[#0795e8] uppercase">Interests</p>
+            <p className="text-[11px] font-bold tracking-wide text-[#0a6c9c] uppercase">Interests</p>
             <p className="mt-1 text-[15px] leading-relaxed text-m-ink">
               {mentee.interests || "Not shared yet"}
             </p>
           </div>
           <div className="rounded-xl bg-[#fff4dc] p-4">
-            <p className="text-[11px] font-bold tracking-wide text-[#d99412] uppercase">
+            <p className="text-[11px] font-bold tracking-wide text-[#7a5300] uppercase">
               Dreams for the future
             </p>
             <p className="mt-1 text-[15px] leading-relaxed text-m-ink">
@@ -95,13 +95,13 @@ export default async function MenteePage({
           </div>
           {mentee.talents ? (
             <div className="rounded-xl bg-[#e4fbf4] p-4">
-              <p className="text-[11px] font-bold tracking-wide text-[#0caf91] uppercase">Talents</p>
+              <p className="text-[11px] font-bold tracking-wide text-[#087060] uppercase">Talents</p>
               <p className="mt-1 text-[15px] leading-relaxed text-m-ink">{mentee.talents}</p>
             </div>
           ) : null}
           {mentee.subjects_skills ? (
             <div className="rounded-xl bg-[#f0ebff] p-4">
-              <p className="text-[11px] font-bold tracking-wide text-[#7759e8] uppercase">
+              <p className="text-[11px] font-bold tracking-wide text-[#5b3fd0] uppercase">
                 Subjects and skills
               </p>
               <p className="mt-1 text-[15px] leading-relaxed text-m-ink">{mentee.subjects_skills}</p>

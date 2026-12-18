@@ -40,37 +40,37 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wide text-white/90">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-wide text-white/90">
               Quick Links
-            </h3>
+            </h2>
             {QUICK_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="mb-2.5 block text-sm font-medium text-white/65 hover:text-[#6cc4ee]"
+                className="flex min-h-11 items-center text-sm font-medium text-white/65 hover:text-[#6cc4ee]"
               >
                 {link.label}
               </Link>
             ))}
           </div>
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wide text-white/90">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-wide text-white/90">
               Legal
-            </h3>
+            </h2>
             {LEGAL_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="mb-2.5 block text-sm font-medium text-white/65 hover:text-[#6cc4ee]"
+                className="flex min-h-11 items-center text-sm font-medium text-white/65 hover:text-[#6cc4ee]"
               >
                 {link.label}
               </Link>
             ))}
           </div>
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-wide text-white/90">
+            <h2 className="mb-4 text-xs font-bold uppercase tracking-wide text-white/90">
               Contact
-            </h3>
+            </h2>
             <p className="mb-2.5 text-sm font-medium text-white/65">
               tacefoundationinfo@gmail.com
             </p>

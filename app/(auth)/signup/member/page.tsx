@@ -116,7 +116,7 @@ export default function MemberSignupPage() {
               name="committee_preference"
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Committee Preference" className="w-full">
                     <SelectValue placeholder="Select a committee" />
                   </SelectTrigger>
                   <SelectContent>

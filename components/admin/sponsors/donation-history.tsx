@@ -28,7 +28,7 @@ export function DonationHistory({ donations }: { donations: DonationRow[] }) {
   }
 
   if (donations.length === 0) {
-    return <p className="text-sm text-tace-gray/70">No donations yet.</p>;
+    return <p className="text-sm text-tace-gray">No donations yet.</p>;
   }
 
   return (
@@ -42,7 +42,7 @@ export function DonationHistory({ donations }: { donations: DonationRow[] }) {
             <div className="text-sm font-semibold text-tace-navy">
               {d.donor_name}
             </div>
-            <div className="text-xs text-tace-gray/70">
+            <div className="text-xs text-tace-gray">
               {new Date(d.created_at).toLocaleDateString("en-GB")}
               {d.purpose ? ` · ${d.purpose}` : ""}
               {d.bank_ref ? ` · Ref: ${d.bank_ref}` : ""}

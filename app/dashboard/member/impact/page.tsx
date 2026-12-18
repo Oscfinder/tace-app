@@ -45,7 +45,7 @@ export default async function ImpactPage({
                 </div>
               ) : (
                 <div
-                  className="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-[#e5f6ff] via-[#e4fbf4] to-[#f0ebff] text-[#079ce8]"
+                  className="flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br from-[#e5f6ff] via-[#e4fbf4] to-[#f0ebff] text-[#0a6c9c]"
                   aria-hidden
                 >
                   <Sparkles className="size-10" />

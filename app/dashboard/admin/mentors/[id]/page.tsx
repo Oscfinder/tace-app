@@ -76,7 +76,7 @@ export default async function MentorDetailPage({
                 ))}
               </div>
             ) : (
-              <p className="mt-3 text-sm text-tace-gray/70">No matches yet.</p>
+              <p className="mt-3 text-sm text-tace-gray">No matches yet.</p>
             )}
           </section>
         </div>

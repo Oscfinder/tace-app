@@ -101,7 +101,7 @@ export function BeneficiaryAttachment({
                 >
                   {a.first_name} {a.last_name}
                 </Link>
-                <div className="mt-0.5 text-xs text-tace-gray/70">
+                <div className="mt-0.5 text-xs text-tace-gray">
                   {a.support_type ?? "No support type set"}
                   {a.amount_needed
                     ? ` · ₦${Number(a.amount_needed).toLocaleString()} needed`
@@ -113,7 +113,7 @@ export function BeneficiaryAttachment({
                 onClick={() => handleDetach(a.id)}
                 disabled={removingId === a.id}
                 aria-label="Remove from project"
-                className="shrink-0 text-tace-gray/50 hover:text-tace-red"
+                className="shrink-0 text-tace-gray hover:text-tace-red"
               >
                 <X className="size-4" />
               </button>
@@ -121,7 +121,7 @@ export function BeneficiaryAttachment({
           ))}
         </div>
       ) : (
-        <p className="mt-4 text-sm text-tace-gray/70">
+        <p className="mt-4 text-sm text-tace-gray">
           No children attached yet.
         </p>
       )}
@@ -135,7 +135,7 @@ export function BeneficiaryAttachment({
             value={beneficiaryId}
             onValueChange={(v) => setBeneficiaryId(v ?? "")}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger aria-label="Attach a Child" className="w-full">
               <SelectValue placeholder="Select a child" />
             </SelectTrigger>
             <SelectContent>
@@ -179,7 +179,7 @@ export function BeneficiaryAttachment({
           {submitting ? "Attaching..." : "Attach"}
         </Button>
         {unattached.length === 0 ? (
-          <p className="text-xs text-tace-gray/70 sm:col-span-2">
+          <p className="text-xs text-tace-gray sm:col-span-2">
             Every beneficiary is already attached to this project.
           </p>
         ) : null}

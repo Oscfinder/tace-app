@@ -32,12 +32,12 @@ function Item({
 }) {
   return (
     <div className={full ? "sm:col-span-2" : undefined}>
-      <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray/70">
+      <div className="text-xs font-semibold uppercase tracking-wide text-tace-gray">
         {label}
       </div>
       <div className="mt-0.5 text-sm text-tace-navy">
         {value === null || value === undefined || value === "" ? (
-          <span className="text-tace-gray/50">—</span>
+          <span className="text-tace-gray">—</span>
         ) : (
           value
         )}

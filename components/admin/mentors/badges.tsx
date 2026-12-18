@@ -1,9 +1,9 @@
 import { VETTING_LABELS } from "@/lib/mentoring/constants";
 
 const VETTING_STYLE = {
-  pending: "bg-[#fff5d9] text-[#b27a00]",
-  cleared: "bg-[#ddf8ef] text-[#08aa7a]",
-  rejected: "bg-[#ffecef] text-[#f45b69]",
+  pending: "bg-[#fff5d9] text-[#7a5300]",
+  cleared: "bg-[#ddf8ef] text-[#067050]",
+  rejected: "bg-[#ffecef] text-[#b72b39]",
 } as const;
 
 export function VettingBadge({
@@ -21,11 +21,11 @@ export function VettingBadge({
 }
 
 const MATCH_STYLE: Record<string, string> = {
-  pending_consent: "bg-[#fff5d9] text-[#b27a00]",
-  active: "bg-[#ddf8ef] text-[#08aa7a]",
-  paused: "bg-[#eee8ff] text-[#7759e8]",
-  completed: "bg-[#e4f5ff] text-[#0795e8]",
-  terminated: "bg-[#ffecef] text-[#f45b69]",
+  pending_consent: "bg-[#fff5d9] text-[#7a5300]",
+  active: "bg-[#ddf8ef] text-[#067050]",
+  paused: "bg-[#eee8ff] text-[#5b3fd0]",
+  completed: "bg-[#e4f5ff] text-[#0a6c9c]",
+  terminated: "bg-[#ffecef] text-[#b72b39]",
 };
 const MATCH_LABEL: Record<string, string> = {
   pending_consent: "Awaiting consent",

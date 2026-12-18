@@ -38,7 +38,7 @@ export default async function AdminMessagesPage() {
             {flagged.map((m) => (
               <article key={m.id} className="border-b border-[#F1F3F6] py-4 last:border-b-0">
                 <div className="flex flex-wrap items-center gap-2 text-xs text-tace-gray">
-                  <span className="rounded-full bg-[#ffecef] px-2.5 py-1 font-bold text-[#f45b69]">
+                  <span className="rounded-full bg-[#ffecef] px-2.5 py-1 font-bold text-[#b72b39]">
                     {m.flag_reason ?? "Flagged"}
                   </span>
                   <span>
@@ -63,7 +63,7 @@ export default async function AdminMessagesPage() {
             ))}
           </div>
         ) : (
-          <p className="mt-3 text-sm text-tace-gray/70">
+          <p className="mt-3 text-sm text-tace-gray">
             Nothing is flagged. Messages containing phone numbers, emails, links or social names
             are held automatically and will appear here.
           </p>
@@ -85,7 +85,7 @@ export default async function AdminMessagesPage() {
                   <th className="py-2 pr-3 font-semibold">Messages</th>
                   <th className="py-2 pr-3 font-semibold">Flagged</th>
                   <th className="py-2 pr-3 font-semibold">Last message</th>
-                  <th className="py-2" />
+                  <th className="py-2"><span className="sr-only">Open</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -99,11 +99,11 @@ export default async function AdminMessagesPage() {
                     <td className="py-3 pr-3 text-tace-gray">{t.total}</td>
                     <td className="py-3 pr-3">
                       {t.flagged > 0 ? (
-                        <span className="rounded-full bg-[#ffecef] px-2 py-0.5 text-xs font-bold text-[#f45b69]">
+                        <span className="rounded-full bg-[#ffecef] px-2 py-0.5 text-xs font-bold text-[#b72b39]">
                           {t.flagged}
                         </span>
                       ) : (
-                        <span className="text-tace-gray/60">0</span>
+                        <span className="text-tace-gray">0</span>
                       )}
                     </td>
                     <td className="py-3 pr-3 text-tace-gray">{when(t.lastAt)}</td>
@@ -121,7 +121,7 @@ export default async function AdminMessagesPage() {
             </table>
           </div>
         ) : (
-          <p className="mt-3 text-sm text-tace-gray/70">
+          <p className="mt-3 text-sm text-tace-gray">
             No conversations yet. They appear here once a mentorship is active.
           </p>
         )}

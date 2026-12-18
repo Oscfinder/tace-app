@@ -91,7 +91,7 @@ export function InterventionLogger({
                     {item.description}
                   </div>
                 ) : null}
-                <div className="mt-0.5 text-xs text-tace-gray/70">
+                <div className="mt-0.5 text-xs text-tace-gray">
                   {item.given_at
                     ? new Date(item.given_at).toLocaleDateString("en-GB")
                     : "—"}
@@ -106,7 +106,7 @@ export function InterventionLogger({
           ))}
         </div>
       ) : (
-        <p className="mt-4 text-sm text-tace-gray/70">
+        <p className="mt-4 text-sm text-tace-gray">
           No interventions logged yet.
         </p>
       )}
@@ -123,7 +123,7 @@ export function InterventionLogger({
                 Type
               </label>
               <Select value={type} onValueChange={(v) => v && setType(v)}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="Type" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>

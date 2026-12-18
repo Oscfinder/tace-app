@@ -4,13 +4,13 @@ import { ArrowUpRight, type LucideIcon } from "lucide-react";
 // Icon tile, corner arrow and the soft circle behind the card each take a
 // colour from the design's palette.
 const ACCENTS = {
-  blue: { tile: "#e4f5ff", fg: "#0795e8", arrow: "#e8f6ff", wash: "rgba(21,159,234,.06)" },
-  red: { tile: "#ffecef", fg: "#f45b69", arrow: "#fff0f2", wash: "rgba(244,91,105,.07)" },
+  blue: { tile: "#e4f5ff", fg: "#0a6c9c", arrow: "#e8f6ff", wash: "rgba(21,159,234,.06)" },
+  red: { tile: "#ffecef", fg: "#b72b39", arrow: "#fff0f2", wash: "rgba(244,91,105,.07)" },
   yellow: { tile: "#fff5d9", fg: "#efad13", arrow: "#fff8e7", wash: "rgba(245,181,27,.08)" },
-  green: { tile: "#ddf8ef", fg: "#08aa7a", arrow: "#e8faf5", wash: "rgba(18,184,134,.08)" },
-  purple: { tile: "#eee8ff", fg: "#7759e8", arrow: "#f1edff", wash: "rgba(119,89,232,.08)" },
+  green: { tile: "#ddf8ef", fg: "#067050", arrow: "#e8faf5", wash: "rgba(18,184,134,.08)" },
+  purple: { tile: "#eee8ff", fg: "#5b3fd0", arrow: "#f1edff", wash: "rgba(119,89,232,.08)" },
   teal: { tile: "#ddf8fa", fg: "#06a7af", arrow: "#e8fbfc", wash: "rgba(21,195,200,.07)" },
-  slate: { tile: "#eee8ff", fg: "#7759e8", arrow: "#f1edff", wash: "rgba(119,89,232,.08)" },
+  slate: { tile: "#eee8ff", fg: "#5b3fd0", arrow: "#f1edff", wash: "rgba(119,89,232,.08)" },
 } as const;
 
 export function StatCard({

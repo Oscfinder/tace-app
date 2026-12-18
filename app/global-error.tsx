@@ -42,7 +42,7 @@ export default function GlobalError({
             Try again
           </button>
           {error.digest ? (
-            <p style={{ fontSize: 12, color: "#7889a4", marginTop: 20 }}>Reference: {error.digest}</p>
+            <p style={{ fontSize: 12, color: "#4f627c", marginTop: 20 }}>Reference: {error.digest}</p>
           ) : null}
         </main>
       </body>

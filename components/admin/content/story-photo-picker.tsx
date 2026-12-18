@@ -74,7 +74,7 @@ export function StoryPhotoPicker({
         onChange={handleChange}
       />
       {error ? <p className="mt-1.5 text-sm text-tace-red">{error}</p> : null}
-      <p className="mt-1.5 text-xs text-tace-gray/70">JPG or PNG — 5MB max.</p>
+      <p className="mt-1.5 text-xs text-tace-gray">JPG or PNG — 5MB max.</p>
     </div>
   );
 }

@@ -28,7 +28,7 @@ export function JourneyTracker({
               <span
                 className={`grid size-11 shrink-0 place-items-center rounded-full text-base font-extrabold ${
                   done
-                    ? "bg-gradient-to-br from-[#08b99c] to-[#20c4a8] text-white"
+                    ? "bg-gradient-to-br from-[#087060] to-[#20c4a8] text-white"
                     : current
                       ? "bg-gradient-to-br from-m-blue to-[#19b2ed] text-white ring-4 ring-[#bfe6fb]"
                       : "bg-[#e9eff6] text-[#8294a8]"
@@ -39,7 +39,7 @@ export function JourneyTracker({
               {!last ? (
                 <span
                   className={`my-1 w-1 flex-1 rounded-full ${
-                    done ? "bg-[#08b99c]" : "bg-[#e1e9f1]"
+                    done ? "bg-[#087060]" : "bg-[#e1e9f1]"
                   }`}
                   aria-hidden
                 />
@@ -58,7 +58,7 @@ export function JourneyTracker({
               <div className="flex flex-wrap items-center gap-2">
                 <h2
                   className={`m-head text-lg font-extrabold ${
-                    current || done ? "text-m-ink" : "text-[#7a8ca3]"
+                    current || done ? "text-m-ink" : "text-[#4f627c]"
                   }`}
                 >
                   {STAGE_LABELS[stage]}
@@ -69,7 +69,7 @@ export function JourneyTracker({
                   </span>
                 ) : null}
                 {done ? (
-                  <span className="rounded-full bg-[#e4fbf4] px-2.5 py-1 text-xs font-bold text-[#0a8f78]">
+                  <span className="rounded-full bg-[#e4fbf4] px-2.5 py-1 text-xs font-bold text-[#087060]">
                     Done
                   </span>
                 ) : null}
@@ -77,7 +77,7 @@ export function JourneyTracker({
               {showMessages ? (
                 <p
                   className={`mt-1 text-[15px] leading-relaxed ${
-                    current || done ? "text-[#4d6584]" : "text-[#8a9bb0]"
+                    current || done ? "text-[#4d6584]" : "text-[#4f627c]"
                   }`}
                 >
                   {STAGE_MESSAGES[stage]}

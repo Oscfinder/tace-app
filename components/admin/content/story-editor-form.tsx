@@ -84,26 +84,26 @@ export function StoryEditorForm({
     <div className="max-w-xl rounded-[14px] border border-[#ECEFF3] bg-white p-6">
       <div className="flex flex-col gap-3.5">
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+          <label htmlFor="story-title" className="mb-1.5 block text-xs font-semibold text-tace-gray">
             Title
           </label>
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} />
+          <Input id="story-title" value={title} onChange={(e) => setTitle(e.target.value)} />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+          <label htmlFor="story-excerpt" className="mb-1.5 block text-xs font-semibold text-tace-gray">
             Excerpt (optional)
           </label>
-          <Input
+          <Input id="story-excerpt"
             value={excerpt}
             onChange={(e) => setExcerpt(e.target.value)}
             placeholder="Shown in the stories list — falls back to the start of the content"
           />
         </div>
         <div>
-          <label className="mb-1.5 block text-xs font-semibold text-tace-gray">
+          <label htmlFor="story-content" className="mb-1.5 block text-xs font-semibold text-tace-gray">
             Content
           </label>
-          <textarea
+          <textarea id="story-content"
             value={content}
             onChange={(e) => setContent(e.target.value)}
             rows={8}
@@ -118,7 +118,7 @@ export function StoryEditorForm({
             value={beneficiaryId}
             onValueChange={(v) => setBeneficiaryId(v ?? NONE_VALUE)}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger aria-label="Linked Beneficiary (optional)" className="w-full">
               <SelectValue placeholder="No linked child" />
             </SelectTrigger>
             <SelectContent>
@@ -130,7 +130,7 @@ export function StoryEditorForm({
               ))}
             </SelectContent>
           </Select>
-          <p className="mt-1 text-xs text-tace-gray/70">
+          <p className="mt-1 text-xs text-tace-gray">
             Publishing a linked story checks that child&apos;s photography
             consent first.
           </p>

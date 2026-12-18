@@ -105,7 +105,7 @@ export function ResourcesManager({ groups }: { groups: ResourceGroup[] }) {
     <div className="flex flex-col gap-5">
       <section className={card}>
         <h2 className="font-heading text-base font-semibold text-tace-navy">Upload a file</h2>
-        <p className="mt-0.5 text-xs text-tace-gray/70">
+        <p className="mt-0.5 text-xs text-tace-gray">
           PDF, JPG or PNG, up to 5MB. Active members can open these from their Resources page.
         </p>
         <div className="mt-4 grid gap-3 sm:grid-cols-[200px_1fr_auto] sm:items-end">
@@ -148,7 +148,7 @@ export function ResourcesManager({ groups }: { groups: ResourceGroup[] }) {
           Files ({total})
         </h2>
         {total === 0 ? (
-          <p className="mt-3 text-sm text-tace-gray/70">
+          <p className="mt-3 text-sm text-tace-gray">
             No files yet. Upload one above and it will appear here and on the member Resources page.
           </p>
         ) : (
@@ -174,7 +174,7 @@ export function ResourcesManager({ groups }: { groups: ResourceGroup[] }) {
                           </span>
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-medium text-tace-navy">{f.name}</p>
-                            <p className="text-xs text-tace-gray/70">
+                            <p className="text-xs text-tace-gray">
                               {[formatSize(f.size), f.createdAt ? new Date(f.createdAt).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""]
                                 .filter(Boolean)
                                 .join(" · ")}

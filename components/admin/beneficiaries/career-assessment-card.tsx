@@ -14,7 +14,7 @@ export function CareerAssessmentCard({ latest }: { latest: AssessmentRow | undef
   return (
     <div className="rounded-[13px] border border-[#e5edf6] bg-white p-5 shadow-[0_8px_28px_rgba(20,55,95,0.07)]">
       <div className="flex items-center gap-2.5">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-[#eee8ff] text-[#7759e8]">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-[#eee8ff] text-[#5b3fd0]">
           <Compass className="size-4" />
         </span>
         <h2 className="font-heading text-base font-semibold text-tace-navy">
@@ -24,7 +24,7 @@ export function CareerAssessmentCard({ latest }: { latest: AssessmentRow | undef
 
       {latest && top ? (
         <div className="mt-4 flex flex-col gap-3">
-          <p className="text-xs text-tace-gray/70">
+          <p className="text-xs text-tace-gray">
             Taken{" "}
             {new Date(latest.created_at ?? "").toLocaleDateString("en-GB", {
               day: "numeric",
@@ -37,7 +37,7 @@ export function CareerAssessmentCard({ latest }: { latest: AssessmentRow | undef
               <span
                 key={id}
                 className={`rounded-full px-3 py-1 text-xs font-bold ${
-                  i === 0 ? "bg-[#e4f5ff] text-[#0795e8]" : "bg-[#f1edff] text-[#7759e8]"
+                  i === 0 ? "bg-[#e4f5ff] text-[#0a6c9c]" : "bg-[#f1edff] text-[#5b3fd0]"
                 }`}
               >
                 {i === 0 ? "Top: " : "Next: "}
@@ -63,7 +63,7 @@ export function CareerAssessmentCard({ latest }: { latest: AssessmentRow | undef
                 {latest.ai_narrative}
               </p>
             ) : (
-              <p className="text-sm text-tace-gray/80">
+              <p className="text-sm text-tace-gray">
                 No AI narrative was generated for this result (the child saw the
                 standard description for their clusters instead).
               </p>
@@ -71,7 +71,7 @@ export function CareerAssessmentCard({ latest }: { latest: AssessmentRow | undef
           </div>
         </div>
       ) : (
-        <p className="mt-3 text-sm text-tace-gray/70">
+        <p className="mt-3 text-sm text-tace-gray">
           No career assessment taken yet. It is available to children aged 11
           and over.
         </p>

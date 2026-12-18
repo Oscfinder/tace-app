@@ -40,7 +40,7 @@ export default async function ResourcesPage() {
                       href={f.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex min-h-11 items-center gap-3 py-3 text-[13px] font-semibold hover:text-[#008fda]"
+                      className="flex min-h-11 items-center gap-3 py-3 text-[13px] font-semibold hover:text-[#0a6c9c]"
                     >
                       <IconTile
                         icon={FileText}
@@ -48,7 +48,7 @@ export default async function ResourcesPage() {
                         size="sm"
                       />
                       <span className="min-w-0 flex-1 break-words">{f.name}</span>
-                      <span className="text-xs font-bold text-[#008fda]">
+                      <span className="text-xs font-bold text-[#0a6c9c]">
                         Open ↗
                       </span>
                     </a>

@@ -102,7 +102,7 @@ export default async function MemberHomePage() {
     <div className="flex flex-col">
       <section className="mb-6 flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end">
         <div>
-          <p className="mb-[9px] text-[11px] font-bold tracking-[1.3px] text-[#0798d9] uppercase">
+          <p className="mb-[9px] text-[11px] font-bold tracking-[1.3px] text-[#0a6c9c] uppercase">
             Member dashboard
           </p>
           <h1 className="mb-2 text-[25px] font-extrabold tracking-[-1.1px] text-m-ink sm:text-[29px]">
@@ -179,7 +179,7 @@ export default async function MemberHomePage() {
                   </p>
                   <Link
                     href="/dashboard/member/updates"
-                    className="inline-flex min-h-11 items-center text-xs font-bold text-[#008fda] hover:underline"
+                    className="inline-flex min-h-11 items-center text-xs font-bold text-[#0a6c9c] hover:underline"
                   >
                     Read announcement →
                   </Link>
@@ -203,8 +203,8 @@ export default async function MemberHomePage() {
                     <li key={c.label}>
                       <Link
                         href={c.href}
-                        className="inline-flex min-h-8 items-center gap-1.5 text-[11px] hover:underline"
-                        style={{ color: c.done ? "#0caf91" : "#6c819b" }}
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[11px] hover:underline"
+                        style={{ color: c.done ? "#087060" : "#4f627c" }}
                       >
                         <span aria-hidden>{c.done ? "✓" : "○"}</span>
                         {c.label}
@@ -237,7 +237,7 @@ export default async function MemberHomePage() {
                         <strong className="mt-px mb-1 block text-xs">{a.title}</strong>
                         <p className="truncate text-[11px] text-m-muted">{a.text}</p>
                       </div>
-                      <time className="hidden pt-0.5 text-[10px] whitespace-nowrap text-[#9aa9ba] sm:block">
+                      <time className="hidden pt-0.5 text-[10px] whitespace-nowrap text-[#4f627c] sm:block">
                         {timeAgo(a.at)}
                       </time>
                     </div>

@@ -79,7 +79,7 @@ export default async function SponsorChildPage() {
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {c.interests ? (
                   <div className="rounded-xl bg-[#e5f6ff] p-4">
-                    <p className="text-[11px] font-bold tracking-wide text-[#0795e8] uppercase">
+                    <p className="text-[11px] font-bold tracking-wide text-[#0a6c9c] uppercase">
                       Interests
                     </p>
                     <p className="mt-1 text-[15px] leading-relaxed text-m-ink">
@@ -89,7 +89,7 @@ export default async function SponsorChildPage() {
                 ) : null}
                 {c.aspirations ? (
                   <div className="rounded-xl bg-[#fff4dc] p-4">
-                    <p className="text-[11px] font-bold tracking-wide text-[#d99412] uppercase">
+                    <p className="text-[11px] font-bold tracking-wide text-[#7a5300] uppercase">
                       Dreams for the future
                     </p>
                     <p className="mt-1 text-[15px] leading-relaxed text-m-ink">

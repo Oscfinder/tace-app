@@ -58,7 +58,7 @@ export default function ContentPage() {
                 {s.description}
               </span>
             </span>
-            <ArrowRight className="size-4 shrink-0 text-tace-gray/50" />
+            <ArrowRight className="size-4 shrink-0 text-tace-gray" />
           </Link>
         ))}
       </div>

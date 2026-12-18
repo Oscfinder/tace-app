@@ -9,9 +9,9 @@ import { setConcernStatus } from "@/lib/admin/concerns-actions";
 import type { ConcernItem } from "@/lib/admin/concerns";
 
 const STATUS_STYLE = {
-  open: "bg-[#ffecef] text-[#f45b69]",
-  reviewing: "bg-[#fff5d9] text-[#b27a00]",
-  closed: "bg-[#ddf8ef] text-[#08aa7a]",
+  open: "bg-[#ffecef] text-[#b72b39]",
+  reviewing: "bg-[#fff5d9] text-[#7a5300]",
+  closed: "bg-[#ddf8ef] text-[#067050]",
 } as const;
 const STATUS_LABEL = { open: "Open", reviewing: "Being reviewed", closed: "Closed" } as const;
 
@@ -102,7 +102,7 @@ export function ConcernsList({ items }: { items: ConcernItem[] }) {
         {active.length > 0 ? (
           <div className="mt-2">{active.map(render)}</div>
         ) : (
-          <p className="mt-3 text-sm text-tace-gray/70">
+          <p className="mt-3 text-sm text-tace-gray">
             No open concerns. Anything a mentor, sponsor or child raises will appear here and
             notify you.
           </p>

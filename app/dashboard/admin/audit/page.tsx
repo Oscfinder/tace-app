@@ -96,7 +96,7 @@ export default async function AuditPage({
       <section className={`${card} overflow-x-auto`}>
         {rows.length === 0 ? (
           <div className="flex flex-col items-center gap-2 py-10 text-center">
-            <ScrollText className="size-8 text-tace-gray/50" />
+            <ScrollText className="size-8 text-tace-gray" />
             <p className="font-semibold text-tace-navy">
               {filtered ? "Nothing matches these filters" : "No activity recorded yet"}
             </p>

@@ -42,7 +42,7 @@ export function NotificationList({ items }: { items: Item[] }) {
           type="button"
           onClick={markAll}
           disabled={pending}
-          className="flex min-h-12 items-center justify-center gap-2 self-start rounded-xl border border-m-line bg-white px-5 text-base font-bold text-[#008fda] shadow-m-card disabled:opacity-50"
+          className="flex min-h-12 items-center justify-center gap-2 self-start rounded-xl border border-m-line bg-white px-5 text-base font-bold text-[#0a6c9c] shadow-m-card disabled:opacity-50"
         >
           <CheckCheck className="size-5" />
           Mark all as read
@@ -90,7 +90,7 @@ export function NotificationList({ items }: { items: Item[] }) {
                 type="button"
                 onClick={() => markRead(n.id)}
                 disabled={pending}
-                className="mt-3 min-h-11 rounded-xl bg-[#e5f6ff] px-4 text-base font-bold text-[#008fda] disabled:opacity-50"
+                className="mt-3 min-h-11 rounded-xl bg-[#e5f6ff] px-4 text-base font-bold text-[#0a6c9c] disabled:opacity-50"
               >
                 Mark as read
               </button>

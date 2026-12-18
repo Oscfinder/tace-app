@@ -32,9 +32,9 @@ export function AdminHeader({
           </span>
           <span className="flex min-w-[110px] flex-col leading-tight">
             <b className="text-xs text-[#102a4d]">{fullName}</b>
-            <span className="mt-0.5 text-[10px] text-[#7889a4]">{roleLabel}</span>
+            <span className="mt-0.5 text-[10px] text-[#4f627c]">{roleLabel}</span>
           </span>
-          <ChevronDown className="size-4 text-[#7889a4]" />
+          <ChevronDown className="size-4 text-[#4f627c]" />
         </div>
       </div>
     </div>

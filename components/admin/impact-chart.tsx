@@ -63,7 +63,7 @@ export function ImpactChart({ data }: { data: MonthlyCount[] }) {
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="block w-full"
-        role="img"
+        role="group"
         aria-label="New beneficiaries added per month over the last 6 months"
         onPointerMove={handleMove}
         onPointerLeave={() => setHoverIndex(null)}

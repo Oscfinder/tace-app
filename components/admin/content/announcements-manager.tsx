@@ -138,7 +138,7 @@ export function AnnouncementsManager({
           ))}
         </div>
       ) : (
-        <p className="mt-4 text-sm text-tace-gray/70">No announcements yet.</p>
+        <p className="mt-4 text-sm text-tace-gray">No announcements yet.</p>
       )}
 
       <AnnouncementDialog

@@ -24,7 +24,7 @@ export function MenteeCard({ mentee }: { mentee: Mentee }) {
         />
       ) : (
         <span
-          className="m-head flex size-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#9277f6] to-[#7759e8] text-3xl font-extrabold text-white"
+          className="m-head flex size-20 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5b3fd0] to-[#5b3fd0] text-3xl font-extrabold text-white"
           aria-hidden
         >
           {mentee.first_name.charAt(0).toUpperCase()}
@@ -32,7 +32,7 @@ export function MenteeCard({ mentee }: { mentee: Mentee }) {
       )}
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2">
-          <h3 className="m-head text-lg font-extrabold text-m-ink">{mentee.first_name}</h3>
+          <h2 className="m-head text-lg font-extrabold text-m-ink">{mentee.first_name}</h2>
           <span className="text-sm text-m-muted">{mentee.age} years old</span>
         </div>
         <div className="mt-1.5">

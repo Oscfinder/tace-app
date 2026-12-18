@@ -135,7 +135,7 @@ export default function MentorSignupPage() {
               name="mentor_track"
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Mentorship Track" className="w-full">
                     <SelectValue placeholder="Select a track" />
                   </SelectTrigger>
                   <SelectContent>
@@ -167,7 +167,7 @@ export default function MentorSignupPage() {
               name="availability"
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Availability" className="w-full">
                     <SelectValue placeholder="Select availability" />
                   </SelectTrigger>
                   <SelectContent>
@@ -189,7 +189,7 @@ export default function MentorSignupPage() {
               name="preferred_age_group"
               render={({ field }) => (
                 <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger aria-label="Preferred Age Group" className="w-full">
                     <SelectValue placeholder="Select age group" />
                   </SelectTrigger>
                   <SelectContent>

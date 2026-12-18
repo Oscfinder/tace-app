@@ -42,7 +42,7 @@ export default async function SponsorHomePage() {
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="mb-2 text-[11px] font-bold tracking-[1.3px] text-[#0798d9] uppercase">
+        <p className="mb-2 text-[11px] font-bold tracking-[1.3px] text-[#0a6c9c] uppercase">
           Sponsor dashboard
         </p>
         <h1 className="text-[27px] font-extrabold tracking-[-1px] text-m-ink">

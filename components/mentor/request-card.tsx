@@ -61,7 +61,7 @@ export function RequestCard({ request }: { request: RequestCardData }) {
   return (
     <article className="rounded-[18px] border border-m-line bg-white p-5 shadow-m-card">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="m-head text-xl font-extrabold text-m-ink">{request.firstName}</h3>
+        <h2 className="m-head text-xl font-extrabold text-m-ink">{request.firstName}</h2>
         <span className="text-sm text-m-muted">
           {request.age} years old{request.classLevel ? ` · ${request.classLevel}` : ""}
         </span>
@@ -69,13 +69,13 @@ export function RequestCard({ request }: { request: RequestCardData }) {
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div className="rounded-xl bg-[#e5f6ff] p-4">
-          <p className="text-[11px] font-bold tracking-wide text-[#0795e8] uppercase">Interests</p>
+          <p className="text-[11px] font-bold tracking-wide text-[#0a6c9c] uppercase">Interests</p>
           <p className="mt-1 text-[15px] leading-relaxed text-m-ink">
             {request.interests || "Not shared yet"}
           </p>
         </div>
         <div className="rounded-xl bg-[#fff4dc] p-4">
-          <p className="text-[11px] font-bold tracking-wide text-[#d99412] uppercase">
+          <p className="text-[11px] font-bold tracking-wide text-[#7a5300] uppercase">
             Dreams for the future
           </p>
           <p className="mt-1 text-[15px] leading-relaxed text-m-ink">
@@ -85,7 +85,7 @@ export function RequestCard({ request }: { request: RequestCardData }) {
       </div>
 
       {request.consentMentor ? (
-        <p className="mt-4 rounded-xl bg-[#e4fbf4] px-4 py-3 text-sm font-medium text-[#0a8f78]">
+        <p className="mt-4 rounded-xl bg-[#e4fbf4] px-4 py-3 text-sm font-medium text-[#087060]">
           You accepted. Waiting for {request.firstName}&apos;s guardian to accept too
           {request.consentGuardian ? " (they have)." : "."}
         </p>
@@ -114,7 +114,7 @@ export function RequestCard({ request }: { request: RequestCardData }) {
         </div>
       )}
       {error ? (
-        <p role="alert" className="mt-3 text-sm font-medium text-[#d63e69]">
+        <p role="alert" className="mt-3 text-sm font-medium text-[#b72b39]">
           {error}
         </p>
       ) : null}

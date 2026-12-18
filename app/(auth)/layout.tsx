@@ -3,5 +3,6 @@ export default function AuthLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  // One main landmark per page; display: contents leaves the page layout untouched.
+  return <main className="contents">{children}</main>;
 }

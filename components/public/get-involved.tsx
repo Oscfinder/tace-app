@@ -20,7 +20,7 @@ const CARDS = [
       "Build a long-term relationship with a child and follow their progress.",
     href: "/sponsor",
     cta: "Sponsor Now",
-    color: "bg-tace-yellow/10 text-tace-yellow",
+    color: "bg-tace-yellow/10 text-[#705400]",
   },
   {
     icon: GraduationCap,
@@ -47,7 +47,7 @@ const CARDS = [
       "Join TACE as a member and take part in our mission year-round.",
     href: "/signup/member",
     cta: "Join TACE",
-    color: "bg-[#7759E8]/10 text-[#7759E8]",
+    color: "bg-[#5b3fd0]/10 text-[#5b3fd0]",
   },
 ];
 

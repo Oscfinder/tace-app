@@ -48,7 +48,7 @@ export function ThankYouForm({ sponsorName }: { sponsorName: string }) {
         className="w-full rounded-xl border border-m-line bg-[#fbfcfe] px-4 py-3 text-[17px] leading-relaxed outline-none focus-visible:border-[#89d3f5] focus-visible:ring-4 focus-visible:ring-[#0ba6e820]"
       />
       {error ? (
-        <p id="thank-you-error" role="alert" className="text-base font-medium text-[#d63e69]">
+        <p id="thank-you-error" role="alert" className="text-base font-medium text-[#b72b39]">
           {error}
         </p>
       ) : null}

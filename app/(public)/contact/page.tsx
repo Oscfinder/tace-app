@@ -27,7 +27,7 @@ export default async function ContactPage() {
           <aside className="space-y-6 text-tace-gray">
             <div>
               <h2 className="font-heading text-lg font-extrabold text-tace-navy">Email</h2>
-              <a className="font-semibold text-tace-blue underline" href={`mailto:${email}`}>
+              <a className="inline-flex min-h-11 items-center font-semibold text-tace-blue underline" href={`mailto:${email}`}>
                 {email}
               </a>
             </div>

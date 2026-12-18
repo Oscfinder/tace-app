@@ -9,9 +9,9 @@ import { reviewThankYou } from "@/lib/admin/thank-you-actions";
 import type { ThankYouListItem } from "@/lib/admin/thank-you";
 
 const STATUS_STYLE = {
-  pending: "bg-[#fff5d9] text-[#b27a00]",
-  approved: "bg-[#ddf8ef] text-[#08aa7a]",
-  rejected: "bg-[#ffecef] text-[#f45b69]",
+  pending: "bg-[#fff5d9] text-[#7a5300]",
+  approved: "bg-[#ddf8ef] text-[#067050]",
+  rejected: "bg-[#ffecef] text-[#b72b39]",
 } as const;
 
 export function ModerationList({ items }: { items: ThankYouListItem[] }) {
@@ -49,7 +49,7 @@ export function ModerationList({ items }: { items: ThankYouListItem[] }) {
         <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold capitalize ${STATUS_STYLE[m.status]}`}>
           {m.status}
         </span>
-        <span className="text-xs text-tace-gray/70">
+        <span className="text-xs text-tace-gray">
           {new Date(m.created_at ?? "").toLocaleString("en-NG", {
             day: "numeric",
             month: "short",
@@ -98,7 +98,7 @@ export function ModerationList({ items }: { items: ThankYouListItem[] }) {
         {pending.length > 0 ? (
           <div className="mt-2">{pending.map((m) => renderItem(m, true))}</div>
         ) : (
-          <p className="mt-3 text-sm text-tace-gray/70">
+          <p className="mt-3 text-sm text-tace-gray">
             Nothing waiting. New thank-you messages from children will appear here.
           </p>
         )}

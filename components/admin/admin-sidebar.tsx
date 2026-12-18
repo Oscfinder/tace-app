@@ -148,7 +148,7 @@ export function AdminSidebar({
         <div className="relative flex h-full flex-col overflow-hidden bg-gradient-to-b from-[#061e3c] to-[#062a53] px-[17px] py-[18px] text-white">
           {/* Soft decorative circles, bottom-left (from the design). */}
           <div
-            className="pointer-events-none absolute -bottom-[100px] -left-[110px] size-[280px] rounded-full bg-[#159fea]/[0.08] shadow-[130px_-30px_0_rgba(21,159,234,0.04),190px_55px_0_rgba(21,159,234,0.035)]"
+            className="pointer-events-none absolute -bottom-[100px] -left-[110px] size-[280px] rounded-full bg-[#0a6c9c]/[0.08] shadow-[130px_-30px_0_rgba(21,159,234,0.04),190px_55px_0_rgba(21,159,234,0.035)]"
             aria-hidden
           />
 
@@ -213,8 +213,8 @@ export function AdminSidebar({
 
           <SidebarFooter className="relative z-10 mt-auto border-t border-white/[0.12] px-2.5 pt-[17px] pb-[3px]">
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex min-h-11 w-full items-center gap-3 rounded-xl text-left outline-none hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-[#159fea]">
-                <span className="grid size-[38px] shrink-0 place-items-center rounded-full bg-[#159fea] font-extrabold text-white">
+              <DropdownMenuTrigger className="flex min-h-11 w-full items-center gap-3 rounded-xl text-left outline-none hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-[#0a6c9c]">
+                <span className="grid size-[38px] shrink-0 place-items-center rounded-full bg-[#0a6c9c] font-extrabold text-white">
                   {initialsOf(fullName)}
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col leading-tight">

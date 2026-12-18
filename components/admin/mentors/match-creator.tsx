@@ -60,12 +60,12 @@ export function MatchCreator({
   return (
     <section className="rounded-[13px] border border-[#e5edf6] bg-white p-5 shadow-[0_8px_28px_rgba(20,55,95,0.07)]">
       <h2 className="font-heading text-base font-semibold text-tace-navy">Match with a child</h2>
-      <p className="mt-1 text-xs text-tace-gray/70">
+      <p className="mt-1 text-xs text-tace-gray">
         This mentor has {load} of {maxLoad} mentees (active or awaiting consent). A match starts as
         a request; the mentor and the guardian must each accept before it goes active.
       </p>
       {candidates.length === 0 ? (
-        <p className="mt-3 text-sm text-tace-gray/70">
+        <p className="mt-3 text-sm text-tace-gray">
           No children are waiting for a mentor right now.
         </p>
       ) : (

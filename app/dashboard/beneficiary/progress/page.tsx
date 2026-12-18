@@ -64,11 +64,11 @@ export default async function ProgressPage() {
                   href={c.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-14 items-center gap-3 py-3 text-[16px] font-semibold hover:text-[#008fda]"
+                  className="flex min-h-14 items-center gap-3 py-3 text-[16px] font-semibold hover:text-[#0a6c9c]"
                 >
                   <IconTile icon={FileBadge} accent="amber" size="sm" />
                   <span className="min-w-0 flex-1 break-words">{c.name}</span>
-                  <span className="text-sm font-bold text-[#008fda]">Open ↗</span>
+                  <span className="text-sm font-bold text-[#0a6c9c]">Open ↗</span>
                 </a>
               </li>
             ))}

@@ -96,7 +96,7 @@ export function MemberAssignmentPanel({ member }: { member: MemberRow }) {
             value={memberType}
             onValueChange={(v) => v && setMemberType(v as MemberType)}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger aria-label="Member Type" className="w-full">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -114,7 +114,7 @@ export function MemberAssignmentPanel({ member }: { member: MemberRow }) {
             value={committee}
             onValueChange={(v) => setCommittee(v ?? "")}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger aria-label="Committee" className="w-full">
               <SelectValue placeholder="Select a committee" />
             </SelectTrigger>
             <SelectContent>
@@ -136,7 +136,7 @@ export function MemberAssignmentPanel({ member }: { member: MemberRow }) {
               value={trusteeRole}
               onValueChange={(v) => setTrusteeRole(v ?? "")}
             >
-              <SelectTrigger className="w-full">
+              <SelectTrigger aria-label="Trustee Role" className="w-full">
                 <SelectValue placeholder="Select a trustee role" />
               </SelectTrigger>
               <SelectContent>

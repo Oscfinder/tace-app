@@ -143,7 +143,7 @@ export default async function BeneficiaryProfilePage({
               <h3 className="font-heading text-sm font-semibold text-tace-navy">
                 Sponsor
               </h3>
-              <p className="mt-2 text-sm text-tace-gray/70">Unsponsored</p>
+              <p className="mt-2 text-sm text-tace-gray">Unsponsored</p>
             </div>
           )}
 
@@ -190,7 +190,7 @@ export default async function BeneficiaryProfilePage({
                   ))}
                 </div>
               ) : (
-                <p className="mt-2 text-sm text-tace-gray/70">
+                <p className="mt-2 text-sm text-tace-gray">
                   No messages yet.
                 </p>
               )}

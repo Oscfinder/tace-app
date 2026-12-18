@@ -161,7 +161,7 @@ export function DataTable<T>({
                 setPage(1);
               }}
             >
-              <SelectTrigger className="w-44">
+              <SelectTrigger aria-label={`Filter by ${filter.label}`} className="w-44">
                 <SelectValue placeholder={filter.label} />
               </SelectTrigger>
               <SelectContent>
@@ -197,7 +197,7 @@ export function DataTable<T>({
                           <ArrowDown className="size-3.5" />
                         )
                       ) : (
-                        <ArrowUpDown className="size-3.5 text-tace-gray/50" />
+                        <ArrowUpDown className="size-3.5 text-tace-gray" />
                       )}
                     </button>
                   ) : (

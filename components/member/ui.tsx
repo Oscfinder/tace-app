@@ -7,10 +7,10 @@ import { PAGE_SIZE } from "@/lib/member/constants";
 // canvas, with blue / teal / purple / amber / pink accents.
 
 export const ACCENTS = {
-  blue: { fg: "#079ce8", wash: "#e5f6ff" },
-  teal: { fg: "#0caf91", wash: "#e4fbf4" },
-  purple: { fg: "#9277f6", wash: "#f0ebff" },
-  amber: { fg: "#d99412", wash: "#fff4dc" },
+  blue: { fg: "#0a6c9c", wash: "#e5f6ff" },
+  teal: { fg: "#087060", wash: "#e4fbf4" },
+  purple: { fg: "#5b3fd0", wash: "#f0ebff" },
+  amber: { fg: "#7a5300", wash: "#fff4dc" },
   pink: { fg: "#ec4f7b", wash: "#ffecf2" },
 } as const;
 export type Accent = keyof typeof ACCENTS;
@@ -89,7 +89,7 @@ export function Panel({
         {href ? (
           <Link
             href={href}
-            className="inline-flex min-h-11 items-center text-xs font-bold whitespace-nowrap text-[#008fda] hover:underline"
+            className="inline-flex min-h-11 items-center text-xs font-bold whitespace-nowrap text-[#0a6c9c] hover:underline"
           >
             {linkLabel ?? "View all"} ↗
           </Link>
@@ -237,7 +237,7 @@ export function Pagination({
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   if (pages <= 1) return null;
   const linkClass =
-    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-m-line bg-white px-4 text-sm font-bold text-[#008fda] shadow-m-card hover:bg-[#e5f6ff]";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-m-line bg-white px-4 text-sm font-bold text-[#0a6c9c] shadow-m-card hover:bg-[#e5f6ff]";
   return (
     <nav
       aria-label="Pagination"

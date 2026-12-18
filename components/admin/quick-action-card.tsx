@@ -6,7 +6,7 @@ const ACCENTS = {
   navy: { bg: "bg-[#ECEDF4]", icon: "bg-tace-navy text-white" },
   green: { bg: "bg-[#EAF8EF]", icon: "bg-tace-green text-white" },
   pink: { bg: "bg-[#FFF1F4]", icon: "bg-tace-red text-white" },
-  purple: { bg: "bg-[#F4F1FF]", icon: "bg-[#7759E8] text-white" },
+  purple: { bg: "bg-[#F4F1FF]", icon: "bg-[#5b3fd0] text-white" },
 } as const;
 
 export function QuickActionCard({
@@ -42,7 +42,7 @@ export function QuickActionCard({
           {subtitle}
         </span>
       </span>
-      <ArrowRight className="size-3.5 shrink-0 text-tace-gray/50" />
+      <ArrowRight className="size-3.5 shrink-0 text-tace-gray" />
     </Link>
   );
 }

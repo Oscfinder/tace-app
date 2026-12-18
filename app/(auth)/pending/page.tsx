@@ -11,7 +11,7 @@ export default async function PendingPage() {
   return (
     <AuthCard title={`Hi ${profile.full_name}!`}>
       <div className="flex flex-col items-center gap-4 text-center">
-        <div className="flex size-14 items-center justify-center rounded-full bg-tace-yellow/15 text-tace-yellow">
+        <div className="flex size-14 items-center justify-center rounded-full bg-tace-yellow/15 text-[#705400]">
           <Clock className="size-7" />
         </div>
         <p className="text-sm text-tace-gray">

@@ -55,7 +55,7 @@ export function ErrorState({
           {homeLabel}
         </Link>
       </div>
-      {error.digest ? <p className="text-xs text-[#7889a4]">Reference: {error.digest}</p> : null}
+      {error.digest ? <p className="text-xs text-[#4f627c]">Reference: {error.digest}</p> : null}
     </div>
   );
 }

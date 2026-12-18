@@ -53,7 +53,7 @@ export function NotificationBell({
         aria-label={
           unread > 0 ? `Notifications, ${unread} unread` : "Notifications"
         }
-        className="relative flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#e4ebf3] bg-white text-[#506985] outline-none hover:text-[#079ce8] focus-visible:ring-3 focus-visible:ring-ring/50"
+        className="relative flex size-11 shrink-0 items-center justify-center rounded-xl border border-[#e4ebf3] bg-white text-[#506985] outline-none hover:text-[#0a6c9c] focus-visible:ring-3 focus-visible:ring-ring/50"
       >
         <Bell className="size-[18px]" />
         {unread > 0 ? (

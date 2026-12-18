@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -17,13 +18,20 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
+// Pages that open with a dark photo or navy header, where white text is readable
+// before the visitor scrolls. Every other page gets the solid white bar at once.
+const DARK_HEADER_PATHS = ["/about", "/programmes", "/stories", "/sponsor", "/contact", "/privacy", "/terms", "/child-protection-policy"];
+
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const darkHeader = pathname === "/" || DARK_HEADER_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const [scrolledDown, setScrolledDown] = useState(false);
+  const scrolled = scrolledDown || !darkHeader;
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
     function onScroll() {
-      setScrolled(window.scrollY > 80);
+      setScrolledDown(window.scrollY > 80);
     }
     onScroll();
     window.addEventListener("scroll", onScroll);
@@ -108,7 +116,7 @@ export function Navbar() {
           type="button"
           onClick={() => setOpen(true)}
           className={cn(
-            "flex size-10 items-center justify-center rounded-lg lg:hidden",
+            "flex size-11 items-center justify-center rounded-lg lg:hidden",
             scrolled ? "text-tace-navy" : "text-white",
           )}
           aria-label="Open menu"
@@ -130,7 +138,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="flex size-10 items-center justify-center rounded-lg text-white"
+              className="flex size-11 items-center justify-center rounded-lg text-white"
               aria-label="Close menu"
             >
               <X className="size-6" />

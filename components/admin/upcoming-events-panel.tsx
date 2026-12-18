@@ -38,7 +38,7 @@ export function UpcomingEventsPanel({ events }: { events: UpcomingEvent[] }) {
                     {event.title}
                   </div>
                   {event.location ? (
-                    <div className="mt-0.5 flex items-center gap-1 text-xs text-tace-gray/70">
+                    <div className="mt-0.5 flex items-center gap-1 text-xs text-tace-gray">
                       <MapPin className="size-3" />
                       <span className="truncate">{event.location}</span>
                     </div>
@@ -52,7 +52,7 @@ export function UpcomingEventsPanel({ events }: { events: UpcomingEvent[] }) {
           })}
         </div>
       ) : (
-        <p className="mt-4 text-[13px] text-tace-gray/70">
+        <p className="mt-4 text-[13px] text-tace-gray">
           No upcoming activities scheduled yet.
         </p>
       )}

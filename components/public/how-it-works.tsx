@@ -22,7 +22,7 @@ const CARDS = [
     amount: "Any amount",
     href: "/donate",
     border: "before:bg-tace-yellow",
-    iconBg: "bg-tace-yellow/10 text-tace-yellow",
+    iconBg: "bg-tace-yellow/10 text-[#705400]",
   },
   {
     icon: Handshake,

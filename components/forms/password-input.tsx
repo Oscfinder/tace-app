@@ -21,7 +21,7 @@ export function PasswordInput({
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
-        className="absolute inset-y-0 right-0 flex items-center px-2.5 text-tace-gray"
+        className="absolute inset-y-0 right-0 flex min-w-11 items-center justify-center px-2.5 text-tace-gray"
         aria-label={visible ? "Hide password" : "Show password"}
         tabIndex={-1}
       >

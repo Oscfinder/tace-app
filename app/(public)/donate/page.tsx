@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default async function DonatePage() {
   const settings = await getFoundationSettings();
   return (
-    <main className="mx-auto max-w-xl px-4 py-16 md:py-24">
+    <main className="mx-auto max-w-xl px-4 pb-16 pt-28 md:pb-24 md:pt-32">
       <h1 className="font-heading text-3xl font-extrabold text-tace-navy">
         Give to a child&apos;s future
       </h1>

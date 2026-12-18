@@ -95,7 +95,7 @@ export default async function EventsPage() {
                   </p>
                   {m.minutes ? (
                     <div className="mt-2.5 rounded-xl bg-[#e4fbf4] p-3.5">
-                      <p className="text-[10px] font-bold tracking-[1px] text-[#0caf91] uppercase">
+                      <p className="text-[10px] font-bold tracking-[1px] text-[#087060] uppercase">
                         Minutes
                       </p>
                       <p className="mt-1 text-[13px] leading-[1.65] whitespace-pre-line text-m-ink">

@@ -26,7 +26,7 @@ export default async function MentorHomePage() {
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="mb-2 text-[11px] font-bold tracking-[1.3px] text-[#0798d9] uppercase">
+        <p className="mb-2 text-[11px] font-bold tracking-[1.3px] text-[#0a6c9c] uppercase">
           Mentor dashboard
         </p>
         <h1 className="text-[27px] font-extrabold tracking-[-1px] text-m-ink">
@@ -119,10 +119,10 @@ export default async function MentorHomePage() {
                 key={m.id}
                 className="flex items-center gap-3 border-t border-[#eff3f7] py-3 first:border-t-0"
               >
-                <CalendarClock className="size-5 shrink-0 text-[#7759e8]" aria-hidden />
+                <CalendarClock className="size-5 shrink-0 text-[#5b3fd0]" aria-hidden />
                 <Link
                   href={`/dashboard/mentor/mentees/${m.id}`}
-                  className="min-w-0 flex-1 text-[15px] font-semibold text-m-ink hover:text-[#008fda]"
+                  className="min-w-0 flex-1 py-3 text-[15px] font-semibold text-m-ink hover:text-[#0a6c9c]"
                 >
                   {m.first_name}
                 </Link>
