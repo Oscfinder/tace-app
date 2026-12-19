@@ -150,7 +150,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="text-xl font-semibold text-white/90"
+                className="flex min-h-11 items-center text-xl font-semibold text-white/90"
               >
                 {link.label}
               </Link>
@@ -160,7 +160,7 @@ export function Navbar() {
             <Link
               href="/signup/member"
               onClick={() => setOpen(false)}
-              className="text-center text-base font-semibold text-white/70"
+              className="flex min-h-11 items-center justify-center text-base font-semibold text-white/70"
             >
               Become a Member
             </Link>
