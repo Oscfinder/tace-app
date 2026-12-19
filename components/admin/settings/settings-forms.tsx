@@ -32,6 +32,23 @@ const FIELDS: {
     inputMode: "numeric",
   },
   { key: "contact_email", label: "Contact email", inputMode: "email" },
+  {
+    key: "usd_bank_name",
+    label: "USD account: bank name",
+    hint: "Leave the USD account number empty to hide the USD card.",
+  },
+  { key: "usd_account_name", label: "USD account: account name" },
+  {
+    key: "usd_account_number",
+    label: "USD account: account number",
+    hint: "10 digits. Shown on the donate page and the sponsor dashboard as \"Giving from outside Nigeria (USD)\".",
+    inputMode: "numeric",
+  },
+  {
+    key: "swift_code",
+    label: "SWIFT code (optional)",
+    hint: "8 or 11 characters. Shown on the USD card when entered.",
+  },
 ];
 
 export function FoundationForm({ initial }: { initial: FoundationSettings }) {

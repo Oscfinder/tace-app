@@ -1,7 +1,7 @@
 import { Gift, Receipt } from "lucide-react";
 import { getMyDonations } from "@/lib/sponsor/queries";
-import { BankDetailsCard } from "@/components/sponsor/bank-details-card";
-import { getBankDetails } from "@/lib/site-settings";
+import { BankAccountCards } from "@/components/sponsor/bank-details-card";
+import { getBankAccounts } from "@/lib/site-settings";
 import {
   EmptyState,
   PageHeader,
@@ -19,7 +19,7 @@ const naira = new Intl.NumberFormat("en-NG", {
 
 export default async function GivingPage() {
   // Only this sponsor's own gifts, through the sponsor_donations view.
-  const [donations, bank] = await Promise.all([getMyDonations(), getBankDetails()]);
+  const [donations, bank] = await Promise.all([getMyDonations(), getBankAccounts()]);
   const total = donations.reduce((sum, d) => sum + Number(d.amount), 0);
 
   return (
@@ -82,7 +82,7 @@ export default async function GivingPage() {
         )}
       </Panel>
 
-      <BankDetailsCard details={bank} />
+      <BankAccountCards accounts={bank} />
     </div>
   );
 }

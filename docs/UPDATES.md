@@ -1,5 +1,16 @@
 # TACE Platform — Updates Log
 
+## Dec 18, 2026 — USD domiciliary account (giving from outside Nigeria)
+
+**Run `supabase/migrations/018_usd_bank_account.sql` in Supabase before deploying this code** (idempotent, changes no existing value). Without it, saving Admin > Settings fails, because the table only accepts known keys.
+
+- **Settings:** four new keys in the same `site_settings` table as the Naira details: `usd_bank_name`, `usd_account_name`, `usd_account_number` and an optional `swift_code`. The "known keys" CHECK now allows exactly ten keys (migration 013 lists the same ten, so re-running 013 after 018 still works). Admin > Settings has four new fields; the USD account number must be 10 digits and the SWIFT code 8 or 11 letters and digits (saved in capitals).
+- **Where it shows:** a second card, "Giving from outside Nigeria (USD)", under the Naira card on `/donate` and on both sponsor pages that show the Naira card (home when no child is linked yet, and My Giving). **If the USD account number is empty the card is not rendered.** The SWIFT code line appears only when entered.
+- **Filled in by the migration, only where still empty:** Stanbic IBTC as bank for both accounts, Naira account number `0088547300`, USD account number `0088547317`, USD account name "TACE Welfare Foundation". **Confirm the USD account name matches the bank's records exactly in Admin > Settings**, and add the SWIFT code if donors will need it.
+- **Email preview:** no email template contains bank details today (the donation receipt only shows amount, purpose, date and reference), so there was nothing to add there.
+- **Known gap, not changed:** donations are recorded in naira only. The donation logger, receipt email, finance page and CSV export all assume NGN (the `donations.currency` column exists but the app never sets or shows it). A USD gift logged today would be recorded as naira. Needs its own ticket before USD gifts are logged.
+- **Tests:** database tests 218 pass (new checks for the four keys, the seeded values, admin-only writes); the e2e fake Supabase now includes a USD account so the accessibility and mobile checks cover the second card.
+
 ## Nov 2, 2026 — Scheduled jobs move from Vercel Cron to cPanel cron
 
 **For the next agent: the two cron routes are unchanged in behaviour; `vercel.json` is deleted; `docs/CRON_SETUP.md` has the ready-to-paste cPanel commands. Not pushed yet. After the push, Simon creates the two jobs in cPanel with the real secret.**

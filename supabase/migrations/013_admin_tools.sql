@@ -40,11 +40,14 @@ insert into public.site_settings (key, value) values
   ('contact_email', '')
 on conflict (key) do nothing;
 
--- Only the six known keys may exist, so a stray row can never be exposed.
+-- Only the known keys may exist, so a stray row can never be exposed.
+-- (The four USD keys were added by migration 018; they are listed here too so
+-- that re-running this file after 018 still works.)
 alter table public.site_settings drop constraint if exists site_settings_known_keys;
 alter table public.site_settings add constraint site_settings_known_keys check (
   key in ('foundation_name', 'cac_number', 'bank_name', 'bank_account_name',
-          'bank_account_number', 'contact_email')
+          'bank_account_number', 'contact_email',
+          'usd_bank_name', 'usd_account_name', 'usd_account_number', 'swift_code')
 );
 
 -- ---- audit_log: append-only --------------------------------------------------

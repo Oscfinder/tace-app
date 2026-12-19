@@ -9,6 +9,10 @@ export const SETTING_KEYS = [
   "bank_account_name",
   "bank_account_number",
   "contact_email",
+  "usd_bank_name",
+  "usd_account_name",
+  "usd_account_number",
+  "swift_code",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
 export type FoundationSettings = Record<SettingKey, string>;
@@ -34,7 +38,12 @@ export type BankDetails = {
   bank: string;
   accountName: string;
   accountNumber: string;
+  /** Only set on the USD account, and only when entered. */
+  swiftCode?: string;
 };
+
+/** Both accounts. `usd` is null while the USD account number is empty, so the card is hidden. */
+export type BankAccounts = { ngn: BankDetails; usd: BankDetails | null };
 
 export function bankDetailsFrom(s: FoundationSettings): BankDetails {
   return {
@@ -44,6 +53,24 @@ export function bankDetailsFrom(s: FoundationSettings): BankDetails {
   };
 }
 
+export function usdBankDetailsFrom(s: FoundationSettings): BankDetails | null {
+  if (!s.usd_account_number) return null;
+  return {
+    bank: s.usd_bank_name,
+    accountName: s.usd_account_name || s.bank_account_name || s.foundation_name || "TACE Welfare Foundation",
+    accountNumber: s.usd_account_number,
+    ...(s.swift_code ? { swiftCode: s.swift_code } : {}),
+  };
+}
+
+export function bankAccountsFrom(s: FoundationSettings): BankAccounts {
+  return { ngn: bankDetailsFrom(s), usd: usdBankDetailsFrom(s) };
+}
+
 export async function getBankDetails(): Promise<BankDetails> {
   return bankDetailsFrom(await getFoundationSettings());
+}
+
+export async function getBankAccounts(): Promise<BankAccounts> {
+  return bankAccountsFrom(await getFoundationSettings());
 }

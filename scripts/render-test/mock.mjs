@@ -45,7 +45,7 @@ const SCENARIOS = {
         { id: "dn2", created_at: iso(-35), donor_name: "Ngozi Eze", donor_email: null, sponsor_id: null, project_id: null, beneficiary_id: null, amount: 12500.5, purpose: null, receipt_sent: true },
       ],
       projects: [{ id: "pr1", title: "School Kits 2026" }],
-      site_settings: [{ key: "foundation_name", value: "TACE Welfare Foundation" }, { key: "bank_name", value: "Test Bank" }, { key: "bank_account_name", value: "TACE Welfare Foundation" }, { key: "bank_account_number", value: "0123456789" }, { key: "cac_number", value: "RC123" }, { key: "contact_email", value: "hello@tace.test" }],
+      site_settings: [{ key: "foundation_name", value: "TACE Welfare Foundation" }, { key: "bank_name", value: "Test Bank" }, { key: "bank_account_name", value: "TACE Welfare Foundation" }, { key: "bank_account_number", value: "0123456789" }, { key: "cac_number", value: "RC123" }, { key: "usd_bank_name", value: "Test Bank" }, { key: "usd_account_name", value: "TACE Welfare Foundation" }, { key: "usd_account_number", value: "0123456780" }, { key: "swift_code", value: "TESTNGLX" }, { key: "contact_email", value: "hello@tace.test" }],
       audit_log: [
         { id: "al1", user_id: "u-admin", action: "application_approved", entity_type: "application", entity_id: "a1", details: { stage: "assessed" }, created_at: iso(-1) },
         { id: "al2", user_id: "u-admin", action: "match_paused", entity_type: "mentorship_match", entity_id: "mm2", details: { reason: "review" }, created_at: iso(0) },

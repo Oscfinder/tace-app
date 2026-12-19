@@ -2,11 +2,19 @@
 
 import { useState } from "react";
 import { Check, Copy, Landmark } from "lucide-react";
-import type { BankDetails } from "@/lib/site-settings";
+import type { BankAccounts, BankDetails } from "@/lib/site-settings";
 
 // Bank-transfer giving only (no card or Paystack flow yet). The details are
 // read from Admin > Settings by the page and passed in.
-export function BankDetailsCard({ details }: { details: BankDetails }) {
+export function BankDetailsCard({
+  details,
+  eyebrow = "Give again",
+  heading = "Bank transfer details",
+}: {
+  details: BankDetails;
+  eyebrow?: string;
+  heading?: string;
+}) {
   const number = details.accountNumber;
   const bank = details.bank;
   const accountName = details.accountName;
@@ -37,9 +45,9 @@ export function BankDetailsCard({ details }: { details: BankDetails }) {
         </span>
         <div>
           <p className="text-[11px] font-bold tracking-[1.3px] text-[#bdeaff] uppercase">
-            Give again
+            {eyebrow}
           </p>
-          <h2 className="m-head text-lg font-extrabold">Bank transfer details</h2>
+          <h2 className="m-head text-lg font-extrabold">{heading}</h2>
         </div>
       </div>
 
@@ -71,6 +79,12 @@ export function BankDetailsCard({ details }: { details: BankDetails }) {
               </button>
             </dd>
           </div>
+          {details.swiftCode ? (
+            <div>
+              <dt className="text-xs text-[#d9f3ff]">SWIFT code</dt>
+              <dd className="m-head font-extrabold tracking-wider">{details.swiftCode}</dd>
+            </div>
+          ) : null}
         </dl>
       ) : (
         <p className="relative mt-4 text-sm text-[#eaf8ff]">
@@ -83,6 +97,25 @@ export function BankDetailsCard({ details }: { details: BankDetails }) {
         After you transfer, an admin records your gift and sends a receipt. It
         can take a little while to appear on this page.
       </p>
+    </div>
+  );
+}
+
+/**
+ * The Naira account, and the USD account beside it when one has been entered in
+ * Admin > Settings. With no USD account number the second card is not rendered.
+ */
+export function BankAccountCards({ accounts }: { accounts: BankAccounts }) {
+  return (
+    <div className="grid gap-6">
+      <BankDetailsCard details={accounts.ngn} />
+      {accounts.usd ? (
+        <BankDetailsCard
+          details={accounts.usd}
+          eyebrow="International"
+          heading="Giving from outside Nigeria (USD)"
+        />
+      ) : null}
     </div>
   );
 }

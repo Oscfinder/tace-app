@@ -25,6 +25,17 @@ const settingsSchema = z.object({
     .string()
     .trim()
     .regex(/^(\d{10})?$/, "A Nigerian account number has 10 digits."),
+  usd_bank_name: z.string().trim().max(80),
+  usd_account_name: z.string().trim().max(120),
+  usd_account_number: z
+    .string()
+    .trim()
+    .regex(/^(\d{10})?$/, "A USD account number has 10 digits."),
+  swift_code: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^([A-Z0-9]{8}|[A-Z0-9]{11})?$/, "A SWIFT code has 8 or 11 letters and digits."),
   contact_email: z.union([z.literal(""), z.string().trim().email("Enter a valid email address.").max(200)]),
 });
 

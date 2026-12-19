@@ -20,7 +20,9 @@ Ticket 5E (Go Live) completes this list: each item gets an owner and a tick box.
 - [ ] DMARC record (`_dmarc` TXT) added and SPF/DKIM/DMARC checked as "pass" in a received message
 - [ ] Approval email and donation receipt tested on the live site
 - [ ] Google sign-in: add the live domain to the Google OAuth origins and redirect URL, publish the consent screen (skipped for now)
-- [ ] Run migration 017 (and confirm 013 to 016) in Supabase
+- [ ] Run migrations 017 and 018 (and confirm 013 to 016) in Supabase
+- [ ] USD account: after 018, open Admin, Settings and confirm the USD account name matches the bank's records exactly; add the SWIFT code if wanted; check both cards on `/donate`
+- [ ] Decide how USD gifts are logged (donations are naira-only today; see `docs/UPDATES.md`, Dec 18, 2026)
 
 ## To be completed in Ticket 5E
 

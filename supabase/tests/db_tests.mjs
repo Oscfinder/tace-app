@@ -463,8 +463,8 @@ const settingsAnon = async () => {
   await db.exec(`set role anon; select set_config('request.jwt.claim.sub', '', false);`);
   try { return await tryq(`select key, value from public.site_settings`); } finally { await db.exec(`reset role;`); }
 };
-ok("anon can read the public settings", (await settingsAnon()).rows?.length === 6);
-ok("a signed-in non-admin can read public settings", (await as("m2", () => q(`select key from public.site_settings`))).length === 6);
+ok("anon can read the public settings", (await settingsAnon()).rows?.length === 10);
+ok("a signed-in non-admin can read public settings", (await as("m2", () => q(`select key from public.site_settings`))).length === 10);
 const mw = await as("m2", () => tryq(`update public.site_settings set value='999' where key='bank_account_number' returning key`));
 ok("a mentor cannot change a setting", !mw.err && mw.rows.length === 0, JSON.stringify(mw));
 const cw = await as("c4", () => tryq(`insert into public.site_settings (key,value) values ('bank_account_number','1')`));
@@ -474,6 +474,15 @@ ok("an admin can change a setting", !aw.err && aw.rows.length === 1);
 ok("anon now reads the new bank number", (await settingsAnon()).rows.find((r) => r.key === "bank_account_number")?.value === "0123456789");
 const stray = await as("admin", () => tryq(`insert into public.site_settings (key,value) values ('service_role_key','secret')`));
 ok("an unknown key (e.g. a secret) is refused by the table", !!stray.err);
+const usdKeys = (await settingsAnon()).rows.filter((r) => ["usd_bank_name", "usd_account_name", "usd_account_number", "swift_code"].includes(r.key));
+ok("018: the four USD keys exist and anon can read them", usdKeys.length === 4);
+ok("018: the USD account number is filled in for a fresh database", usdKeys.find((r) => r.key === "usd_account_number")?.value === "0088547317");
+ok("018: the SWIFT code starts empty (optional)", usdKeys.find((r) => r.key === "swift_code")?.value === "");
+const usdAdmin = await as("admin", () => tryq(`update public.site_settings set value='SBICNGLX', updated_by=$1 where key='swift_code' returning value`, [U.admin]));
+ok("018: an admin can set the SWIFT code", !usdAdmin.err && usdAdmin.rows.length === 1);
+const usdMember = await as("m2", () => tryq(`update public.site_settings set value='X' where key='usd_account_number' returning key`));
+ok("018: a mentor cannot change the USD account", !usdMember.err && usdMember.rows.length === 0);
+await db.exec(`update public.site_settings set value='' where key='swift_code'`);
 await db.exec(`update public.site_settings set is_public=false where key='cac_number'`);
 ok("a non-public row is hidden from anon", !(await settingsAnon()).rows.some((r) => r.key === "cac_number"));
 await db.exec(`update public.site_settings set is_public=true where key='cac_number'`);

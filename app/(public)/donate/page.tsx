@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { getFoundationSettings, bankDetailsFrom } from "@/lib/site-settings";
-import { BankDetailsCard } from "@/components/sponsor/bank-details-card";
+import { getFoundationSettings, bankAccountsFrom } from "@/lib/site-settings";
+import { BankAccountCards } from "@/components/sponsor/bank-details-card";
 
 export const metadata: Metadata = {
   title: "Donate | TACE Welfare Foundation",
@@ -22,7 +22,7 @@ export default async function DonatePage() {
         We will email you a receipt once we have recorded your gift.
       </p>
       <div className="mt-8">
-        <BankDetailsCard details={bankDetailsFrom(settings)} />
+        <BankAccountCards accounts={bankAccountsFrom(settings)} />
       </div>
       {settings.contact_email ? (
         <p className="mt-6 text-sm text-tace-gray">
