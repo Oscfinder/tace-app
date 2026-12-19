@@ -8,8 +8,8 @@ const CARDS = [
     icon: Heart,
     title: "Sponsor a Child",
     description:
-      "From ₦20,000/month, give a child access to education, mentorship, and life skills training.",
-    amount: "From ₦20,000/month",
+      "From ₦2,000/month, give a child access to education, mentorship, and life skills training.",
+    amount: "From ₦2,000/month",
     href: "/sponsor",
     border: "before:bg-tace-blue",
     iconBg: "bg-tace-blue/10 text-tace-blue",
