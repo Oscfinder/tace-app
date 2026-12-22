@@ -86,7 +86,7 @@ export default async function PrivacyPage() {
             <li><strong>Supabase</strong> stores our database, sign-in accounts, photographs and documents.</li>
             <li><strong>Vercel</strong> runs the website.</li>
             <li><strong>Resend</strong> sends our emails.</li>
-            <li><strong>Google</strong> provides the quiz message service above and, if you choose &quot;Continue with Google&quot;, sign-in (we receive your name and email).</li>
+            <li><strong>Google</strong> provides the quiz message service above.</li>
             <li>An error-tracking service tells us when something breaks. We configure it so that it receives no names, emails or message text.</li>
           </ul>
           <p>These services process information for us under our instructions. Some may store it outside Nigeria.</p>

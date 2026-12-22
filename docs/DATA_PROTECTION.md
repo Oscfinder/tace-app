@@ -117,7 +117,6 @@ Under the NDPA a person (or a child's guardian) may ask for a copy of their data
 | **Vercel** | Web requests (IP addresses, pages visited) and the server-side code that handles the data | Hosting | Standard hosting logs |
 | **Resend** | Recipient email address and the email text | Sending approval, rejection, receipt, notification and sign-up emails | Emails never include a child's surname or health details. Plain language, no marketing |
 | **Google (Gemini API)** | An age bracket, the two career themes with example jobs, and up to two short sentences the child typed, **with names, school, phone numbers, emails, links and social media names removed first** | Writing the friendly career message after the quiz | See 7.1 |
-| **Google (sign-in)** | Name and email of adults who choose "Continue with Google" | Sign-in | Optional |
 | **Error monitoring (planned, 5C)** | Error details only, with personal data scrubbed | Fixing faults | Not yet in use |
 
 ### 7.1 The career quiz and the AI provider
@@ -130,7 +129,7 @@ Under the NDPA a person (or a child's guardian) may ask for a copy of their data
 
 ## 8. Security measures (summary)
 
-- Sign-in with a password or Google. **Admins can use an authenticator app** (two-factor). It is built and enforced on every admin page and action when the setting `ADMIN_MFA_REQUIRED=true` is on; **it is currently off and must be switched on before launch** (see `docs/LAUNCH_CHECKLIST.md`). At least two admins are recommended.
+- Sign-in with email and a password (Google sign-in was removed on Dec 22, 2026 until it is set up). **Admins can use an authenticator app** (two-factor). It is built and enforced on every admin page and action when the setting `ADMIN_MFA_REQUIRED=true` is on; **it is currently off and must be switched on before launch** (see `docs/LAUNCH_CHECKLIST.md`). At least two admins are recommended.
 - Row-level security on every table, tested automatically against seven kinds of user, plus the storage buckets.
 - Suspended or inactive accounts lose all database access immediately.
 - Input checked on the server for every action; rate limits on sign-in, sign-up and password reset; security headers and a content security policy.

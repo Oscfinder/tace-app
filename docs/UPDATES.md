@@ -1,5 +1,9 @@
 # TACE Platform — Updates Log
 
+## Dec 22, 2026 — Google sign-in removed for now
+
+The Google provider is not enabled in Supabase, so the "Continue with Google" / "Sign up with Google" buttons could not work. They and their "or" dividers are removed from the login page and the member, mentor and sponsor signup pages; `components/forms/google-button.tsx` is deleted (it is in git history). Sign-up and sign-in are email and password only. Left in place on purpose: `/auth/callback` (OAuth return) and `/complete-profile`, so Google can come back by restoring the button. The privacy page and `docs/DATA_PROTECTION.md` no longer mention Google sign-in. See the launch checklist for the steps to bring it back.
+
 ## Dec 18, 2026 — USD domiciliary account (giving from outside Nigeria)
 
 **Run `supabase/migrations/018_usd_bank_account.sql` in Supabase before deploying this code** (idempotent, changes no existing value). Without it, saving Admin > Settings fails, because the table only accepts known keys.

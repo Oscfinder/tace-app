@@ -7,7 +7,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AuthCard } from "@/components/forms/auth-card";
 import { FormError } from "@/components/forms/form-error";
-import { GoogleButton } from "@/components/forms/google-button";
 import { PasswordInput } from "@/components/forms/password-input";
 import { SubmitButton } from "@/components/forms/submit-button";
 import {
@@ -119,13 +118,6 @@ export default function LoginPage() {
           </SubmitButton>
         </FieldGroup>
       </form>
-
-      <div className="my-6 flex items-center gap-4 text-xs text-tace-gray">
-        <span className="h-px flex-1 bg-[#dbe5f1]" />
-        or
-        <span className="h-px flex-1 bg-[#dbe5f1]" />
-      </div>
-      <GoogleButton label="Continue with Google" />
     </AuthCard>
   );
 }
