@@ -1,8 +1,9 @@
 import { z } from "zod";
 
-// Nigerian phone numbers: optional leading +234/234, or local 0-prefixed,
-// followed by a 9/10-digit subscriber number.
-const nigerianPhoneRegex = /^(\+?234|0)[789][01]\d{8}$/;
+import { isValidPhone, PHONE_MESSAGE } from "./phone";
+
+// Any country's number (see ./phone.ts).
+const phoneField = z.string().trim().refine(isValidPhone, PHONE_MESSAGE);
 
 export const loginSchema = z.object({
   email: z.string().trim().email("Enter a valid email address").max(200),
@@ -39,9 +40,7 @@ export const memberSignupSchema = z
   .object({
     full_name: z.string().trim().min(2, "Enter your full name").max(120, "That name is too long"),
     email: z.string().trim().email("Enter a valid email address").max(200),
-    phone: z
-      .string()
-      .regex(nigerianPhoneRegex, "Enter a valid Nigerian phone number"),
+    phone: phoneField,
     password: z.string().min(8, "Password must be at least 8 characters").max(72, "Password is too long"),
     confirm_password: z.string().max(72),
     occupation: z.string().min(1, "Enter your occupation").max(120),
@@ -57,9 +56,7 @@ export const sponsorSignupSchema = z
   .object({
     full_name: z.string().trim().min(2, "Enter your full name").max(120, "That name is too long"),
     email: z.string().trim().email("Enter a valid email address").max(200),
-    phone: z
-      .string()
-      .regex(nigerianPhoneRegex, "Enter a valid Nigerian phone number"),
+    phone: phoneField,
     password: z.string().min(8, "Password must be at least 8 characters").max(72, "Password is too long"),
     confirm_password: z.string().max(72),
     beneficiary_id: z.string().uuid().optional(),
@@ -87,9 +84,7 @@ export const mentorSignupSchema = z
   .object({
     full_name: z.string().trim().min(2, "Enter your full name").max(120, "That name is too long"),
     email: z.string().trim().email("Enter a valid email address").max(200),
-    phone: z
-      .string()
-      .regex(nigerianPhoneRegex, "Enter a valid Nigerian phone number"),
+    phone: phoneField,
     password: z.string().min(8, "Password must be at least 8 characters").max(72, "Password is too long"),
     confirm_password: z.string().max(72),
     mentor_track: z.enum(MENTOR_TRACKS, {
@@ -113,9 +108,7 @@ export const SELF_SERVE_ROLES = ["member", "sponsor", "mentor"] as const;
 
 const completeProfileBase = {
   full_name: z.string().trim().min(2, "Enter your full name"),
-  phone: z
-    .string()
-    .regex(nigerianPhoneRegex, "Enter a valid Nigerian phone number"),
+  phone: phoneField,
 };
 
 export const completeProfileSchema = z.discriminatedUnion("role", [

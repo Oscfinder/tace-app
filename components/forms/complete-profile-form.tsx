@@ -141,7 +141,8 @@ export function CompleteProfileForm({
           <Input
             id="phone"
             type="tel"
-            placeholder="08012345678"
+            inputMode="tel"
+            placeholder="08012345678 or +1 343 552 5352"
             autoComplete="tel"
             {...register("phone")}
           />

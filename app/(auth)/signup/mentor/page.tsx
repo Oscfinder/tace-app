@@ -109,7 +109,10 @@ export default function MentorSignupPage() {
             <FieldLabel htmlFor="phone">Phone</FieldLabel>
             <Input
               id="phone"
-              placeholder="08012345678"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="08012345678 or +1 343 552 5352"
               {...register("phone")}
             />
             <FieldError>{errors.phone?.message}</FieldError>
